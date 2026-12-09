@@ -7,7 +7,7 @@ import { profile } from '#shared/content'
     <div class="rounded-3xl border border-border bg-surface-raised p-4 sm:p-8 lg:p-10">
       <div class="grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-5 sm:grid-cols-[minmax(0,1fr)_minmax(0,32%)] sm:gap-x-8">
         <div class="sm:self-end">
-          <h1 class="text-3xl font-semibold text-fg">
+          <h1 class="text-3xl font-semibold uppercase text-fg">
             {{ profile.name }}
           </h1>
           <p class="mt-2 text-sm font-medium text-accent sm:text-base">
