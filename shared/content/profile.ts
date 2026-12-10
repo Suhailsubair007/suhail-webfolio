@@ -79,7 +79,7 @@ export const hero = {
     'and the systems behind',
     'them, from Kochi.',
   ],
-  subject: '/img/subject.webp',
+  subject: '/img/subject-751.webp',
   city: 'Kochi',
   timeZone: 'Asia/Kolkata',
   timeZoneLabel: 'IST',

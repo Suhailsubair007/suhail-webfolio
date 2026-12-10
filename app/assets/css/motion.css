@@ -13,19 +13,21 @@
 /* ------------------------------------------------------------------ *
  * Reveal contract.
  *
- * The hidden state is gated behind BOTH `scripting: enabled` and
- * `prefers-reduced-motion: no-preference`. That single query means:
- *   • no JS (bundle failed, crawler, reader mode) → content is never hidden
- *   • reduced motion                              → content is never hidden
- * with no JS branching and no flash of hidden content.
+ * The hidden state needs `html.rv`, which the inline bootstrap in the
+ * document head adds before first paint (nuxt.config.ts, reveal-boot) and
+ * which reveals each element on sight without waiting for the app bundle,
+ * so a slow connection never leaves sections blank. Also gated on
+ * `prefers-reduced-motion: no-preference`:
+ *   • no JS, or no IntersectionObserver → no `rv` → never hidden
+ *   • reduced motion                    → never hidden
  * ------------------------------------------------------------------ */
-@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
-  [data-reveal] {
+@media (prefers-reduced-motion: no-preference) {
+  .rv [data-reveal] {
     opacity: 0;
     transform: translate3d(0, var(--reveal-y, 0.75rem), 0);
   }
 
-  [data-reveal].is-revealed {
+  .rv [data-reveal].is-revealed {
     opacity: 1;
     transform: none;
     transition:

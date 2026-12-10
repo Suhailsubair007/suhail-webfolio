@@ -20,7 +20,25 @@ const lines = (() => {
   )
 })()
 
+// The portrait is the largest thing on the first screen, so it is preloaded
+// at high priority; on a slow connection it would otherwise queue behind
+// the scripts. Two widths: small screens at 1× take the lighter one.
+const SUBJECT_SIZES = '(min-width: 48rem) 32rem, 21rem'
+const subjectSet = (ext: 'avif' | 'webp') => `/img/subject-480.${ext} 480w, /img/subject-751.${ext} 751w`
+
+useHead({
+  link: [{
+    rel: 'preload',
+    as: 'image',
+    type: 'image/avif',
+    imagesrcset: subjectSet('avif'),
+    imagesizes: SUBJECT_SIZES,
+    fetchpriority: 'high',
+  }],
+})
+
 const section = useTemplateRef<HTMLElement>('section')
+usePauseOffscreen(section)
 const title = useTemplateRef<HTMLElement>('title')
 const subjectScroll = useTemplateRef<HTMLElement>('subjectScroll')
 const subjectCursor = useTemplateRef<HTMLElement>('subjectCursor')
@@ -100,7 +118,7 @@ onUnmounted(() => {
     <div aria-hidden="true" class="hero-field absolute inset-0 -z-20" />
 
     <!-- 2. Ghost word -->
-    <div aria-hidden="true" class="hero-ghost pointer-events-none absolute inset-x-0 bottom-0 -z-10 select-none overflow-hidden">
+    <div aria-hidden="true" class="hero-ghost pointer-events-none absolute inset-x-0 bottom-0 -z-10 hidden select-none overflow-hidden md:block">
       <!-- Two identical runs, so the loop at -50% is seamless. -->
       <div class="ghost-track flex w-max">
         <p v-for="run in 2" :key="run" class="flex shrink-0 items-center font-display font-black uppercase">
@@ -150,14 +168,21 @@ onUnmounted(() => {
       <div class="hero-subject pointer-events-none relative z-20 mx-auto mt-4 w-fit md:absolute md:inset-x-0 md:bottom-0 md:mt-0">
         <div ref="subjectScroll" class="origin-bottom">
           <div ref="subjectCursor">
-            <img
-              :src="hero.subject"
-              :alt="`Portrait of ${profile.name}`"
-              width="751"
-              height="1100"
-              fetchpriority="high"
-              class="subject-img h-[min(58svh,30rem)] w-auto md:h-[min(72svh,46rem)]"
-            >
+            <!-- AVIF first (half the bytes), WebP for the rest. Preloaded in
+                 useHead above, so it starts before the scripts. -->
+            <picture>
+              <source type="image/avif" :srcset="subjectSet('avif')" :sizes="SUBJECT_SIZES">
+              <source type="image/webp" :srcset="subjectSet('webp')" :sizes="SUBJECT_SIZES">
+              <img
+                src="/img/subject-751.webp"
+                :alt="`Portrait of ${profile.name}`"
+                width="751"
+                height="1100"
+                fetchpriority="high"
+                decoding="async"
+                class="subject-img h-[min(58svh,30rem)] w-auto md:h-[min(72svh,46rem)]"
+              >
+            </picture>
           </div>
         </div>
       </div>
@@ -306,6 +331,10 @@ onUnmounted(() => {
 
   .ghost-track {
     animation: ghost-drift 60s linear infinite;
+  }
+
+  [data-offscreen] .ghost-track {
+    animation-play-state: paused;
   }
 }
 

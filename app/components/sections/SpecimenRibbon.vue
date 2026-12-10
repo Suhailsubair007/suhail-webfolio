@@ -13,7 +13,7 @@ const pick = (...groups: string[]) => specimen.filter(tool => groups.includes(to
 
 // Each row is repeated until it is long enough to cover a wide screen, then
 // doubled, so sliding it by half its width loops without a seam.
-const MIN_PER_ROW = 12
+const MIN_PER_ROW = 8
 const rows = [
   pick('Language', 'Web'),
   pick('Mobile', 'Backend'),
@@ -24,11 +24,15 @@ const rows = [
   while (run.length < MIN_PER_ROW) run.push(...tools)
   return { run, seconds: run.length * 3.6 }
 })
+
+const section = useTemplateRef<HTMLElement>('section')
+usePauseOffscreen(section)
 </script>
 
 <template>
   <section
     id="toolkit"
+    ref="section"
     aria-labelledby="toolkit-label"
     data-snap
     class="toolkit flex flex-col overflow-clip border-b border-line bg-surface md:h-svh"
@@ -111,7 +115,8 @@ const rows = [
   animation-direction: reverse;
 }
 
-.row:hover .track {
+.row:hover .track,
+[data-offscreen] .track {
   animation-play-state: paused;
 }
 
