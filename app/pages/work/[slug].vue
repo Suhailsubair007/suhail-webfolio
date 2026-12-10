@@ -43,7 +43,7 @@ usePageSeo({
           </p>
         </div>
 
-        <h1 class="case-title mt-6 font-display font-black lowercase text-chrome">
+        <h1 class="case-title mt-6 font-display font-black text-chrome">
           {{ work?.name ?? entry.title }}
         </h1>
 
@@ -130,7 +130,7 @@ usePageSeo({
               :to="`/work/${other.slug}`"
               class="more-row group flex items-center justify-between gap-6 border-b border-line py-6"
             >
-              <span class="font-display text-2xl font-extrabold lowercase tracking-[-0.03em] text-fg">
+              <span class="font-display text-2xl font-extrabold tracking-[-0.03em] text-fg">
                 {{ selectedWork.find(item => item.slug === other.slug)?.name ?? other.title }}
               </span>
               <span aria-hidden="true" class="more-arrow inline-flex size-11 shrink-0 items-center justify-center rounded-pill border border-line text-lg text-fg">&#8599;</span>
@@ -153,7 +153,10 @@ usePageSeo({
   font-size: clamp(3.25rem, 11vw, 10rem);
   line-height: 0.86;
   letter-spacing: -0.055em;
-  padding-bottom: 0.08em;
+  /* Room for descenders and the last letter inside the chrome fill, which
+     only paints the element's own box; the margin gives the height back. */
+  padding: 0 0.12em 0.24em 0;
+  margin-bottom: -0.16em;
 }
 
 .more-arrow {

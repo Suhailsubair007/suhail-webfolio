@@ -1,124 +1,115 @@
 <script setup lang="ts">
 import { gsap } from 'gsap'
-import { selectedWork } from '#shared/content'
+import { experience, selectedWork } from '#shared/content'
+
+/*
+ * Selected work as an editorial index: one chapter per project, its name set
+ * at display size.
+ */
+const projects = selectedWork.map((item) => {
+  const role = experience.find(entry => entry.id === item.slug)
+  return {
+    ...item,
+    company: role?.company.replace(/ Private Limited$/, '') ?? item.context,
+    role: role?.role ?? item.kind,
+  }
+})
 
 const section = useTemplateRef<HTMLElement>('section')
 
-// Pinned stacking: as each card arrives, the one beneath recedes. Desktop
-// only: on phones a card is taller than the screen, so stacking would cover
-// the lower tiles before they could be read.
+// Each name rises out of its mask as the chapter scrolls in.
 useGsap(section, () => {
-  const cards = gsap.utils.toArray<HTMLElement>('.work-card')
-  gsap.matchMedia().add('(min-width: 48rem)', () => cards.forEach((card, i) => {
-    const next = cards[i + 1]
-    if (!next) return
-    // fromTo, not to: tweening from the computed `filter: none` starts the
-    // brightness at 0, so the card would black out the moment it sticks.
-    gsap.fromTo(card, { scale: 1, filter: 'brightness(1)' }, {
-      scale: 0.94,
-      filter: 'brightness(0.5)',
-      ease: 'none',
-      scrollTrigger: {
-        trigger: next.parentElement,
-        start: 'top bottom',
-        end: 'top top+=120',
-        scrub: true,
-      },
+  for (const name of gsap.utils.toArray<HTMLElement>('.name-inner')) {
+    gsap.from(name, {
+      yPercent: 105,
+      duration: 1.1,
+      ease: 'expo.out',
+      scrollTrigger: { trigger: name, start: 'top 88%', once: true },
     })
-  }))
+  }
 })
 </script>
 
 <template>
-  <section id="work" ref="section" data-sheet class="sheet">
-    <div data-sheet-inner class="overflow-clip rounded-t-card bg-surface pb-section">
-      <SectionTitle text="Work" />
+  <section id="work" ref="section" data-sheet data-snap class="sheet">
+    <div data-sheet-inner class="overflow-clip rounded-t-card bg-surface pt-[clamp(4rem,12vh,8rem)] pb-section">
+      <div class="page">
+        <SectionHead title="work" subtitle="Selected work" index="04">
+          <template #aside>
+            {{ String(projects.length).padStart(2, '0') }} projects
+          </template>
+        </SectionHead>
 
-      <div class="page mt-[clamp(3rem,8vh,6rem)]">
-        <div class="flex flex-wrap items-baseline justify-between gap-4">
-          <p class="eyebrow text-fg">
-            Selected work
-          </p>
-          <p class="micro text-fg-muted">
-            {{ String(selectedWork.length).padStart(2, '0') }} projects
-          </p>
-        </div>
-
-        <ol class="mt-6">
+        <ol class="work-list border-b border-line">
           <li
-            v-for="(item, i) in selectedWork"
+            v-for="(item, i) in projects"
             :key="item.slug"
-            class="card-slot mb-6 md:sticky md:mb-[12vh]"
-            :style="{ top: `calc(var(--spacing-header) + ${i * 14}px)` }"
+            class="work-row relative border-t border-line first:border-t-0"
+            data-cursor="view"
           >
-            <article class="work-card origin-top rounded-card border border-line bg-ink-800 p-4 md:p-5">
-              <header class="flex flex-wrap items-end justify-between gap-x-6 gap-y-4 px-1 pt-1 pb-5">
-                <div class="flex items-end gap-4 md:gap-6">
-                  <span aria-hidden="true" class="number font-display font-black tabular text-chrome">{{ String(i + 1).padStart(2, '0') }}</span>
-                  <div class="pb-1.5">
-                    <p class="micro text-accent">
-                      {{ item.kind }} · {{ item.period }}
-                    </p>
-                    <h3 class="mt-1.5 font-display text-2xl font-extrabold uppercase tracking-[-0.01em] text-fg">
-                      {{ item.name }}
-                    </h3>
-                  </div>
+            <div class="flex items-baseline justify-between gap-6 pt-6">
+              <span class="micro tabular text-fg-muted">{{ String(i + 1).padStart(2, '0') }} / {{ String(projects.length).padStart(2, '0') }}</span>
+              <span class="micro text-accent">{{ item.kind }} · {{ item.period }}</span>
+            </div>
+
+            <h3 class="mt-6 md:mt-8">
+              <!-- Stretched link: the whole chapter opens the case study. -->
+              <NuxtLink
+                :to="`/work/${item.slug}`"
+                class="name-link flex items-end justify-between gap-6 after:absolute after:inset-0"
+              >
+                <span class="name-mask block overflow-hidden">
+                  <span class="name-inner block font-display font-black text-chrome">{{ item.name }}</span>
+                </span>
+                <span aria-hidden="true" class="row-arrow mb-[1.2vw] hidden size-16 shrink-0 items-center justify-center rounded-pill border border-line text-2xl text-fg md:inline-flex">&#8599;</span>
+                <span class="sr-only">, case study</span>
+              </NuxtLink>
+            </h3>
+
+            <div class="mt-8 grid gap-10 pb-10 md:mt-12 md:grid-cols-12 md:gap-8 md:pb-14">
+              <dl class="grid grid-cols-2 content-start gap-x-6 gap-y-6 md:col-span-5">
+                <div>
+                  <dt class="micro text-fg-muted">
+                    Company
+                  </dt>
+                  <dd class="mt-2 text-fg">
+                    {{ item.company }}
+                  </dd>
                 </div>
-
-                <div class="flex flex-wrap gap-2">
-                  <a
-                    v-if="item.url"
-                    :href="item.url"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="pill-outline"
-                  >See it live <span aria-hidden="true">&#8599;</span><span class="sr-only">(opens in a new tab)</span></a>
-                  <NuxtLink :to="`/work/${item.slug}`" class="pill-outline">
-                    Case study <span aria-hidden="true">&#8594;</span>
-                  </NuxtLink>
+                <div>
+                  <dt class="micro text-fg-muted">
+                    Role
+                  </dt>
+                  <dd class="mt-2 text-fg">
+                    {{ item.role }}
+                  </dd>
                 </div>
-              </header>
-
-              <div class="bento grid gap-2 md:grid-cols-4 md:grid-rows-2">
-                <NuxtLink
-                  :to="`/work/${item.slug}`"
-                  data-cursor="view"
-                  class="bento-media relative aspect-[4/3] overflow-hidden rounded-media md:col-span-2 md:row-span-2 md:aspect-auto"
-                >
-                  <ProjectArt :name="item.name" :palette="item.palette" :caption="item.context" />
-                  <span class="sr-only">Open the {{ item.name }} case study</span>
-                </NuxtLink>
-
-                <div class="tile md:col-span-2">
-                  <p class="eyebrow text-fg">
-                    The product
-                  </p>
-                  <p class="mt-3 font-display text-xl font-extrabold leading-tight tracking-[-0.01em] text-fg">
-                    {{ item.thesis }}
-                  </p>
-                </div>
-
-                <div class="tile">
-                  <p class="eyebrow text-fg">
-                    My part
-                  </p>
-                  <p class="mt-3 text-sm text-fg">
-                    {{ item.contribution }}
-                  </p>
-                </div>
-
-                <div class="tile">
-                  <p class="eyebrow text-fg">
+                <div class="col-span-2">
+                  <dt class="micro text-fg-muted">
                     Stack
-                  </p>
-                  <ul class="mt-3 space-y-1 font-mono text-meta text-fg">
-                    <li v-for="tech in item.stack" :key="tech">
-                      {{ tech }}
-                    </li>
-                  </ul>
+                  </dt>
+                  <dd class="mt-2 text-fg">
+                    {{ item.stack.join(' · ') }}
+                  </dd>
                 </div>
+              </dl>
+
+              <div class="md:col-span-6 md:col-start-7">
+                <p class="text-2xl leading-snug font-medium tracking-[-0.02em] text-fg">
+                  {{ item.thesis }}
+                </p>
+                <p class="mt-5 max-w-[52ch] leading-relaxed text-fg-muted">
+                  {{ item.contribution }}
+                </p>
+                <a
+                  v-if="item.url"
+                  :href="item.url"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="live-link micro relative z-10 mt-8 inline-flex items-center gap-2 text-fg"
+                >Visit {{ item.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') }} <span aria-hidden="true">&#8599;</span><span class="sr-only">(opens in a new tab)</span></a>
               </div>
-            </article>
+            </div>
           </li>
         </ol>
       </div>
@@ -127,30 +118,69 @@ useGsap(section, () => {
 </template>
 
 <style scoped>
-.number {
-  font-size: var(--text-number);
-  line-height: 0.8;
+/* The mask carries the size so its em units match the name. The negative
+   margin gives back the extra room the name keeps below itself. */
+.name-mask {
+  font-size: clamp(3.25rem, 9.5vw, 10rem);
+  margin-bottom: -0.16em;
+}
+
+.name-inner {
+  line-height: 0.86;
   letter-spacing: -0.05em;
+  /* Room for descenders (the g in Orgface) and the last letter's overhang,
+     inside the mask and inside the chrome fill, which only paints the
+     element's own box. */
+  padding: 0 0.12em 0.24em 0;
+  transition: transform 700ms var(--ease-out-expo);
 }
 
-@media (width >= 48rem) {
-  .bento {
-    height: clamp(26rem, 58vh, 36rem);
+.row-arrow {
+  transition:
+    transform 600ms var(--ease-out-expo),
+    background-color 300ms var(--ease-out-quint),
+    border-color 300ms var(--ease-out-quint),
+    color 300ms var(--ease-out-quint);
+}
+
+.work-row {
+  transition: opacity 500ms var(--ease-out-quint);
+}
+
+.live-link {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 1px;
+  padding-bottom: 0.3em;
+  transition: background-size 400ms var(--ease-out-expo);
+}
+
+.live-link:hover {
+  background-position: 100% 100%;
+  background-size: 0% 1px;
+}
+
+/* Keyboard users get the same emphasis as a hover. */
+.work-row:focus-within .name-inner {
+  transform: translate3d(0.06em, 0, 0);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  /* Hovering one chapter quiets the others. */
+  .work-list:hover .work-row:not(:hover) {
+    opacity: 0.32;
   }
-}
 
-.tile {
-  border-radius: var(--radius-media);
-  background: var(--color-ink-700);
-  padding: 1.25rem;
-}
+  .work-row:hover .name-inner {
+    transform: translate3d(0.06em, 0, 0);
+  }
 
-/* Media zooms slowly under the pointer. */
-.bento-media :deep(.art) {
-  transition: transform 800ms var(--ease-out-expo);
-}
-
-.bento-media:hover :deep(.art) {
-  transform: scale(1.04);
+  .work-row:hover .row-arrow {
+    transform: rotate(45deg);
+    background-color: var(--color-acc-1);
+    border-color: var(--color-acc-1);
+    color: var(--color-ink-900);
+  }
 }
 </style>

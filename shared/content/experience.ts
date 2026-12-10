@@ -12,8 +12,18 @@ export const experience: ExperienceItem[] = [
     endDate: null,
     current: true,
     summary:
-      'Build and maintain the customer website, provider onboarding portal, admin tools, and Android app for a services marketplace.',
+      'Build and maintain Deelo’s apps, websites, CRM, and admin portals, from the customer side through provider onboarding to internal operations.',
     bullets: [
+      {
+        title: 'Apps and websites',
+        description:
+          'Build and maintain Deelo’s customer-facing products: the Next.js website and the React Native Android app.',
+      },
+      {
+        title: 'CRM and admin portals',
+        description:
+          'Build the internal CRM and admin portals the team uses to run the marketplace, including the provider onboarding portal.',
+      },
       {
         title: 'Backend migration',
         description:
@@ -27,7 +37,7 @@ export const experience: ExperienceItem[] = [
       {
         title: 'Android release',
         description:
-          'Built the Android app in React Native and Expo, managed its Google Play release, and began work on a native Kotlin migration.',
+          'Took the Android app through its Google Play release with Expo, and began work on a native Kotlin migration.',
       },
       {
         title: 'AWS deployments',
@@ -63,7 +73,7 @@ export const experience: ExperienceItem[] = [
     endDate: '2025-12',
     current: false,
     summary:
-      'Built backend services for Orgface, a professional networking app, and contributed to its shared React Native codebase.',
+      'Worked on Orgface, Ecloto’s professional networking product: its backend services, real-time messaging, and the shared React Native app.',
     bullets: [
       {
         title: 'REST APIs and data models',

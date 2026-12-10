@@ -6,7 +6,7 @@ import { hero, profile } from '#shared/content'
 /*
  * The depth sandwich, back to front:
  *   1. field   — green-black ground, a soft glow and grain
- *   2. ghost   — the surname at 5%, bleeding off the bottom edge
+ *   2. ghost   — an outlined band of disciplines, drifting behind the subject
  *   3. title   — the chrome headline
  *   4. subject — the transparent cut-out, standing in front of the headline
  *   5. corners — micro-copy and the call to action
@@ -93,18 +93,24 @@ onUnmounted(() => {
   <section
     id="top"
     ref="section"
+    data-snap
     class="hero relative isolate overflow-hidden bg-surface md:h-svh md:min-h-[44rem]"
   >
     <!-- 1. Field -->
     <div aria-hidden="true" class="hero-field absolute inset-0 -z-20" />
 
     <!-- 2. Ghost word -->
-    <p
-      aria-hidden="true"
-      class="hero-ghost pointer-events-none absolute inset-x-0 bottom-0 -z-10 select-none text-center font-display font-black uppercase"
-    >
-      {{ hero.ghost }}
-    </p>
+    <div aria-hidden="true" class="hero-ghost pointer-events-none absolute inset-x-0 bottom-0 -z-10 select-none overflow-hidden">
+      <!-- Two identical runs, so the loop at -50% is seamless. -->
+      <div class="ghost-track flex w-max">
+        <p v-for="run in 2" :key="run" class="flex shrink-0 items-center font-display font-black uppercase">
+          <template v-for="word in hero.ghost" :key="word">
+            <span class="ghost-word">{{ word }}</span>
+            <span class="ghost-star">&#10022;</span>
+          </template>
+        </p>
+      </div>
+    </div>
 
     <div class="page relative flex h-full flex-col pt-[calc(var(--spacing-header)+1.5rem)] md:pt-[calc(var(--spacing-header)+2.5rem)]">
       <!-- Top-right note -->
@@ -132,7 +138,8 @@ onUnmounted(() => {
             <span
               v-for="letter in letters"
               :key="letter.index"
-              class="hero-letter text-chrome"
+              class="hero-letter"
+              :class="letter.char === '.' ? 'hero-stop' : 'text-chrome'"
               :style="{ '--i': letter.index }"
             >{{ letter.char }}</span>
           </span>
@@ -198,15 +205,27 @@ onUnmounted(() => {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
+/* Outlined, not filled: the band reads as texture behind the portrait. */
 .hero-ghost {
-  font-size: 22vw;
+  font-size: 15vw;
   line-height: 0.8;
-  letter-spacing: -0.05em;
-  color: rgb(230 236 233 / 0.045);
-  transform: translateY(28%);
+  letter-spacing: -0.04em;
   white-space: nowrap;
+  transform: translateY(10%);
   /* Dissolves before the section edge, so the crop never reads as a hard line. */
-  mask-image: linear-gradient(to bottom, #000 35%, transparent 72%);
+  mask-image: linear-gradient(to bottom, #000 40%, transparent 88%);
+}
+
+.ghost-word {
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(230 236 233 / 0.24);
+}
+
+.ghost-star {
+  margin-inline: 0.28em;
+  font-size: 0.26em;
+  color: transparent;
+  -webkit-text-stroke: 1.5px rgb(31 212 127 / 0.55);
 }
 
 /* Headline. 19vw on phones, where each word takes its own line. */
@@ -235,6 +254,11 @@ onUnmounted(() => {
 
 .hero-letter {
   display: inline-block;
+}
+
+/* The full stop is the one spot of colour in the headline. */
+.hero-stop {
+  color: var(--color-acc-1);
 }
 
 @media (width >= 48rem) {
@@ -278,6 +302,16 @@ onUnmounted(() => {
 
   .hero-cta {
     animation: fade-in 700ms var(--ease-out-expo) 1.2s both;
+  }
+
+  .ghost-track {
+    animation: ghost-drift 60s linear infinite;
+  }
+}
+
+@keyframes ghost-drift {
+  to {
+    transform: translate3d(-50%, 0, 0);
   }
 }
 

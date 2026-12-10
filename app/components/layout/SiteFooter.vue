@@ -12,6 +12,21 @@ const year = new Date().getFullYear()
     class="bg-paper text-paper-ink"
     :class="{ 'mt-section rounded-t-card': !isHome }"
   >
+    <!-- A quiet line-drawn skyline of the stack, sitting on the bottom bar. -->
+    <div aria-hidden="true" class="skyline page pt-12 md:pt-16">
+      <img
+        v-reveal
+        src="/images/footer-skyline.webp"
+        alt=""
+        width="2139"
+        height="478"
+        loading="lazy"
+        decoding="async"
+        class="mx-auto block h-auto w-full max-w-[72rem] select-none"
+        draggable="false"
+      >
+    </div>
+
     <div class="page flex flex-col gap-5 border-t border-paper-ink/15 py-8 pb-[max(2rem,env(safe-area-inset-bottom))] md:flex-row md:items-center md:justify-between">
       <p class="micro">
         © {{ year }} {{ profile.name }}
@@ -38,6 +53,10 @@ const year = new Date().getFullYear()
 </template>
 
 <style scoped>
+.skyline {
+  opacity: 0.38;
+}
+
 .nav-underline::after {
   content: "";
   position: absolute;

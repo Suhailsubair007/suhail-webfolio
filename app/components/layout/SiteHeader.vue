@@ -26,13 +26,16 @@ function isActive(href: string) {
   return currentSection.value === href.slice(1)
 }
 
-// The bar has no background, so it slides away while scrolling down (where
-// its text would sit on top of the content) and returns on any scroll up.
+// The bar slides away while scrolling down and returns on any scroll up.
+// Away from the very top it comes back over a frosted backdrop, so its text
+// never sits on top of a section's own text.
 const hidden = ref(false)
+const solid = ref(false)
 let lastY = 0
 
 function onScroll() {
   const y = window.scrollY
+  solid.value = y > 24
   const delta = y - lastY
   if (Math.abs(delta) < 6) return
   hidden.value = delta > 0 && y > 120 && !menuOpen.value
@@ -41,6 +44,7 @@ function onScroll() {
 
 onMounted(() => {
   lastY = window.scrollY
+  solid.value = lastY > 24
   window.addEventListener('scroll', onScroll, { passive: true })
 })
 
@@ -49,6 +53,14 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 
 <template>
   <div @keydown.esc="menuOpen && closeMenu(true)">
+    <!-- The backdrop is a sibling, not a child: anything inside the blended
+         bar would be blended too and could not darken what is behind it. -->
+    <div
+      aria-hidden="true"
+      class="header-backdrop pointer-events-none fixed inset-x-0 top-0 z-[49] h-[var(--spacing-header)]"
+      :class="{ 'is-on': solid || menuOpen, 'is-hidden': hidden }"
+    />
+
     <!-- Difference blending keeps the bar legible over dark field and paper sheets alike. -->
     <header
       class="site-header fixed inset-x-0 top-0 z-50 mix-blend-difference"
@@ -133,8 +145,24 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
   transition: transform 450ms var(--ease-out-expo);
 }
 
-.site-header.is-hidden {
+.site-header.is-hidden,
+.header-backdrop.is-hidden {
   transform: translate3d(0, -100%, 0);
+}
+
+.header-backdrop {
+  border-bottom: 1px solid var(--color-line);
+  background: rgb(4 8 7 / 0.9);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+  opacity: 0;
+  transition:
+    opacity 300ms var(--ease-out-quint),
+    transform 450ms var(--ease-out-expo);
+}
+
+.header-backdrop.is-on {
+  opacity: 1;
 }
 
 /* Sliding underline: grows from the left on hover, stays while the section is in view. */

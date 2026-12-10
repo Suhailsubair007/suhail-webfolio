@@ -67,6 +67,12 @@ export interface Achievement {
   title: string
   description: string
   year: string
+  /** The issuer's credential ID, shown under the description when present. */
+  credentialId?: string
+  /** A verification link; the title links to it when present. */
+  url?: string
+  /** The issuer's mark, public/img/stack/<logo>.svg (single-colour, 24×24). */
+  logo?: string
 }
 
 export interface NavItem {

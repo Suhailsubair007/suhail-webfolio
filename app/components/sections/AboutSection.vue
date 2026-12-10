@@ -1,18 +1,29 @@
 <script setup lang="ts">
-import { about, profile } from '#shared/content'
+import { about, hero, profile } from '#shared/content'
 </script>
 
 <template>
-  <section id="about" data-sheet class="sheet">
+  <section id="about" data-sheet data-snap class="sheet">
     <div data-sheet-inner class="relative overflow-clip bg-surface pt-[clamp(4rem,12vh,8rem)] pb-section">
-      <SectionTitle text="About" />
+      <div class="page">
+        <SectionHead title="about" :subtitle="`${profile.name} · ${profile.role}`">
+          <template #mark>
+            <img
+              :src="profile.avatar"
+              alt=""
+              width="56"
+              height="56"
+              loading="lazy"
+              class="size-14 rounded-full border border-line bg-ink-700 object-cover object-top"
+            >
+            <span aria-hidden="true" class="live-dot absolute right-0 bottom-0 size-3.5 rounded-full border-2 border-surface bg-acc-2" />
+          </template>
+          <template #aside>
+            <LocalTime :city="hero.city" :time-zone="hero.timeZone" :zone-label="hero.timeZoneLabel" />
+          </template>
+        </SectionHead>
 
-      <div class="page mt-[clamp(3rem,8vh,6rem)]">
-        <p class="eyebrow text-fg">
-          About me
-        </p>
-
-        <h3 v-reveal class="about-lead mt-8 max-w-[18ch] font-display font-black tracking-[-0.035em] text-fg">
+        <h3 v-reveal class="about-lead mt-[clamp(2.5rem,7vh,5rem)] max-w-[18ch] font-display font-black tracking-[-0.035em] text-fg">
           {{ about.lead[0] }} <span class="text-chrome">{{ about.lead[1] }}</span>
         </h3>
 
@@ -59,6 +70,34 @@ import { about, profile } from '#shared/content'
 </template>
 
 <style scoped>
+/* The availability dot breathes: a soft ring that grows and fades. */
+.live-dot::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: inherit;
+  border: 2px solid var(--color-acc-2);
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .live-dot::after {
+    animation: live-ring 2.4s var(--ease-out-quint) infinite;
+  }
+}
+
+@keyframes live-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: scale(2.4);
+    opacity: 0;
+  }
+}
+
 .about-lead {
   font-size: clamp(2.5rem, 1.2rem + 5.2vw, 6.25rem);
   line-height: 0.95;

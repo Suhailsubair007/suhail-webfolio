@@ -1,146 +1,170 @@
 <script setup lang="ts">
-import { gsap } from 'gsap'
 import { specimen } from '#shared/content'
 
 /*
- * The toolkit as a specimen strip in two rows: square tiles, one logo each.
- * As the page scrolls, the top row drifts left to right and the bottom row
- * right to left, slowly, with a little lag so it eases rather than snaps.
- * In each row the tile nearest the centre of the viewport inverts to paper.
+ * The toolkit, one screen tall: the heading, then four rows of tool cards
+ * drifting sideways, each row the other way from the one above it. A row
+ * holds still while it is pointed at. On desktop the hero snaps straight
+ * here on the first scroll (see plugins/lenis.client.ts).
  */
-const half = Math.ceil(specimen.length / 2)
+type Tool = (typeof specimen)[number]
+
+const pick = (...groups: string[]) => specimen.filter(tool => groups.includes(tool.group))
+
+// Each row is repeated until it is long enough to cover a wide screen, then
+// doubled, so sliding it by half its width loops without a seam.
+const MIN_PER_ROW = 12
 const rows = [
-  specimen.slice(0, half).map((tile, i) => ({ ...tile, n: i + 1 })),
-  specimen.slice(half).map((tile, i) => ({ ...tile, n: half + i + 1 })),
-]
-
-const section = useTemplateRef<HTMLElement>('section')
-const tracks = useTemplateRef<HTMLElement[]>('tracks')
-const active = ref<number[]>([-1, -1])
-
-function pickActive() {
-  const centre = window.innerWidth / 2
-  active.value = (tracks.value ?? []).map((track) => {
-    let best = -1
-    let bestDistance = Infinity
-    ;[...track.children].forEach((tile, i) => {
-      const rect = tile.getBoundingClientRect()
-      const distance = Math.abs(rect.left + rect.width / 2 - centre)
-      if (distance < bestDistance) {
-        bestDistance = distance
-        best = i
-      }
-    })
-    return best
-  })
-}
-
-useGsap(section, () => {
-  const [top, bottom] = tracks.value ?? []
-  if (!top || !bottom) return
-
-  // How far a row has to travel for every tile to pass through view.
-  const overflow = (track: HTMLElement) => Math.max(0, track.scrollWidth - window.innerWidth)
-  const scrollTrigger = (onUpdate?: () => void) => ({
-    trigger: section.value,
-    start: 'top bottom',
-    end: 'bottom top',
-    // A number rather than `true`: the row catches up over 1.5s, which reads
-    // as a slow glide instead of tracking every wheel tick.
-    scrub: 1.5,
-    invalidateOnRefresh: true,
-    onUpdate,
-  })
-
-  gsap.fromTo(top, { x: () => -overflow(top) }, { x: 0, ease: 'none', scrollTrigger: scrollTrigger(pickActive) })
-  gsap.fromTo(bottom, { x: 0 }, { x: () => -overflow(bottom), ease: 'none', scrollTrigger: scrollTrigger() })
-  pickActive()
+  pick('Language', 'Web'),
+  pick('Mobile', 'Backend'),
+  pick('Database', 'Infrastructure'),
+  pick('Tools', 'AI'),
+].map((tools) => {
+  const run: Tool[] = []
+  while (run.length < MIN_PER_ROW) run.push(...tools)
+  return { run, seconds: run.length * 3.6 }
 })
 </script>
 
 <template>
   <section
-    ref="section"
+    id="toolkit"
     aria-labelledby="toolkit-label"
-    class="overflow-clip border-y border-line bg-surface py-10 md:py-14"
+    data-snap
+    class="toolkit flex flex-col overflow-clip border-b border-line bg-surface md:h-svh"
   >
-    <div class="page flex items-baseline justify-between gap-6">
-      <h2 id="toolkit-label" class="eyebrow text-fg">
-        Toolkit
-      </h2>
-      <p class="micro hidden text-fg-muted sm:block">
-        {{ specimen.length }} specimens · scroll
+    <div class="page flex flex-wrap items-end justify-between gap-6 pt-[clamp(3.5rem,9vh,6rem)]">
+      <div>
+        <h2 id="toolkit-label" class="eyebrow text-fg">
+          Toolkit
+        </h2>
+        <p class="toolkit-title mt-4 font-display font-black lowercase text-chrome">
+          what i build with.
+        </p>
+      </div>
+      <p class="micro text-fg-muted">
+        {{ specimen.length }} tools · drifting
       </p>
     </div>
 
-    <div class="mt-6 flex flex-col gap-3">
-      <ul
-        v-for="(row, r) in rows"
-        :key="r"
-        ref="tracks"
-        class="ribbon-track flex w-max gap-3 px-[var(--spacing-gutter)]"
-      >
-        <li
-          v-for="(tile, i) in row"
-          :key="tile.name"
-          class="tile relative flex shrink-0 flex-col justify-between rounded-media border p-3"
-          :class="i === active[r] ? 'is-active border-paper bg-paper text-paper-ink' : 'border-line bg-ink-800 text-fg'"
+    <!-- The readable list; the moving rows below repeat it for show. -->
+    <ul class="sr-only">
+      <li v-for="tool in specimen" :key="tool.name">
+        {{ tool.name }} ({{ tool.group }})
+      </li>
+    </ul>
+
+    <div aria-hidden="true" class="rows mt-[clamp(2rem,5vh,3.5rem)] flex min-h-0 flex-1 flex-col gap-3 pb-[clamp(2rem,6vh,4rem)]">
+      <div v-for="(row, r) in rows" :key="r" class="row relative min-h-0 flex-1">
+        <div
+          class="track flex h-full w-max"
+          :class="{ 'is-reverse': r % 2 === 1 }"
+          :style="{ '--seconds': `${row.seconds}s` }"
         >
-          <div class="flex items-start justify-between gap-2">
-            <span class="font-mono text-[0.625rem] tabular opacity-60">{{ String(tile.n).padStart(2, '0') }}</span>
-            <span class="min-w-0 truncate font-mono text-[0.625rem] uppercase opacity-60">{{ tile.group }}</span>
-          </div>
-          <span
-            aria-hidden="true"
-            class="logo"
-            :class="{ 'logo-chrome': i !== active[r] }"
-            :style="{ '--logo': `url(/img/stack/${tile.logo}.svg)` }"
-          />
-          <span class="micro text-current">{{ tile.name }}</span>
-        </li>
-      </ul>
+          <template v-for="copy in 2" :key="copy">
+            <div
+              v-for="(tool, i) in row.run"
+              :key="`${copy}-${i}`"
+              class="tile mr-3 flex h-full shrink-0 flex-col justify-between rounded-media border border-line bg-ink-800 p-4 text-fg"
+            >
+              <span class="flex items-start justify-between gap-3">
+                <span class="logo" :style="{ '--logo': `url(/img/stack/${tool.logo}.svg)` }" />
+                <span class="micro text-[0.625rem] opacity-60">{{ tool.group }}</span>
+              </span>
+              <span class="tile-name font-medium">{{ tool.name }}</span>
+            </div>
+          </template>
+        </div>
+      </div>
     </div>
   </section>
 </template>
 
 <style scoped>
-.ribbon-track {
-  will-change: transform;
+.toolkit-title {
+  font-size: clamp(2.5rem, 1rem + 4.4vw, 5rem);
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+}
+
+/* The rows fade out at both screen edges instead of being cut. */
+.rows {
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+/* Phones have no fixed height to share out, so each row sets its own. */
+.row {
+  height: 6.25rem;
+}
+
+@media (width >= 48rem) {
+  .row {
+    height: auto;
+  }
+}
+
+.track {
+  animation: drift var(--seconds) linear infinite;
+}
+
+.track.is-reverse {
+  animation-direction: reverse;
+}
+
+.row:hover .track {
+  animation-play-state: paused;
 }
 
 .tile {
-  width: clamp(7.5rem, 10vw, 9.5rem);
-  aspect-ratio: 1;
+  width: clamp(11rem, 16vw, 17rem);
   transition:
-    background-color 400ms var(--ease-out-quint),
-    border-color 400ms var(--ease-out-quint),
-    color 400ms var(--ease-out-quint);
+    background-color 350ms var(--ease-out-quint),
+    border-color 350ms var(--ease-out-quint),
+    color 350ms var(--ease-out-quint);
 }
 
-.tile .micro {
-  color: inherit;
-  font-size: 0.625rem;
+.tile-name {
+  font-size: clamp(1rem, 0.6rem + 0.8vw, 1.375rem);
+  letter-spacing: -0.01em;
+  line-height: 1.1;
 }
 
-/* Logos are single-colour SVGs used as masks, so they take any fill: the
-   chrome gradient on dark tiles, plain ink on the active paper tile. */
+/* Logos are single-colour SVGs used as masks, so they take any fill. */
 .logo {
   display: block;
-  width: clamp(2.25rem, 3.4vw, 3rem);
+  flex-shrink: 0;
+  width: clamp(1.75rem, 2.4vw, 2.5rem);
   aspect-ratio: 1;
-  background: currentColor;
+  background: var(--chrome);
   -webkit-mask: var(--logo) center / contain no-repeat;
   mask: var(--logo) center / contain no-repeat;
 }
 
-.logo-chrome {
-  background: var(--chrome);
+@media (hover: hover) and (pointer: fine) {
+  .tile:hover {
+    border-color: var(--color-paper);
+    background-color: var(--color-paper);
+    color: var(--color-paper-ink);
+  }
+
+  .tile:hover .logo {
+    background: var(--color-paper-ink);
+  }
 }
 
-/* Without motion the rows don't travel, so let them be swiped instead. */
+@keyframes drift {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* Without motion the rows stay put and can be swiped instead. */
 @media (prefers-reduced-motion: reduce) {
-  .ribbon-track {
-    width: auto;
+  .track {
+    animation: none;
+  }
+
+  .row {
     overflow-x: auto;
     scrollbar-width: none;
   }

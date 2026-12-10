@@ -32,8 +32,9 @@ export const topSkills: string[] = [
 ]
 
 /**
- * The specimen ribbon: one tile per tool, each showing its logo from
- * public/img/stack/<logo>.svg (single-colour, 24×24).
+ * The toolkit: one entry per tool, grouped by `group` (in order of first
+ * appearance). The logo comes from public/img/stack/<logo>.svg
+ * (single-colour, 24×24).
  */
 export const specimen: { name: string, group: string, logo: string }[] = [
   { name: 'TypeScript', group: 'Language', logo: 'typescript' },

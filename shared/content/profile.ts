@@ -50,7 +50,7 @@ export const about = {
     { title: 'Curiosity', text: 'Comfortable picking up a new tool or stack when the problem calls for it.' },
   ],
   focus: [
-    { label: 'Web', value: 'Customer sites, onboarding flows, and admin tools', href: '/work/deelo' },
+    { label: 'Web', value: 'Customer sites, CRM, and admin portals', href: '/work/deelo' },
     { label: 'Backend', value: 'API design, data modeling, and service migrations', href: '/work/ecloto' },
     { label: 'Mobile', value: 'React Native, Expo, and Android releases', href: '/work/deelo' },
     { label: 'Infrastructure', value: 'AWS and DigitalOcean deployments', href: '/work/ecloto' },
@@ -68,9 +68,10 @@ export const contactCta = {
  * array per line on wide screens (each word gets its own line on phones).
  */
 export const hero = {
-  headline: [['suhail', 'ships'], ['software']],
+  headline: [['ideas,'], ['shipped.']],
   label: 'Suhail Subair, full stack developer',
-  ghost: 'Subair',
+  // The outlined band that drifts behind the portrait.
+  ghost: ['Full stack', 'Web', 'Mobile', 'Backend', 'Cloud'],
   status: 'Open to roles',
   bio: [
     'Full stack developer',

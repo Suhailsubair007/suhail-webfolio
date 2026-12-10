@@ -3,7 +3,7 @@ import { contactCta, profile } from '#shared/content'
 </script>
 
 <template>
-  <section id="contact" class="relative overflow-clip rounded-t-card bg-paper text-paper-ink">
+  <section id="contact" data-snap class="relative overflow-clip rounded-t-card bg-paper text-paper-ink">
     <div class="page pt-section pb-16">
       <p class="eyebrow text-paper-ink">
         Contact

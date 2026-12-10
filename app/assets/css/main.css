@@ -61,7 +61,7 @@
   --text-3xl: clamp(1.875rem, 1.6rem + 1.38vw, 2.875rem);
   --text-number: clamp(3rem, 6vw, 5.5rem);
   --text-section: clamp(3.5rem, 11vw, 11.25rem);
-  --text-hero: clamp(4.5rem, 16vw, 16.5rem);
+  --text-hero: clamp(4.5rem, 16vw, 14.5rem);
 
   --text-base--line-height: 1.65;
   --text-body--line-height: 1.55;
@@ -110,6 +110,15 @@
     color-scheme: dark;
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+  }
+
+  /* Past 1440px the layout grows as a whole rather than floating in a
+     column: the root size tracks the width (16px at 1440, about 22px at
+     2560), bounded by the height for short ultrawide screens, and capped. */
+  @media (width >= 90rem) {
+    html {
+      font-size: clamp(100%, min(0.5rem + 0.555vw, 1.6vh), 150%);
+    }
   }
 
   body {

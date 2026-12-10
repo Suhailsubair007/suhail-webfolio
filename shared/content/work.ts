@@ -17,13 +17,13 @@ export interface WorkItem {
 export const selectedWork: WorkItem[] = [
   {
     slug: 'deelo',
-    name: 'Deelo Marketplace',
-    context: 'Deelo · Full-time',
+    name: 'Deelo',
+    context: 'Deelo Business Services · Full-time',
     period: 'Jan 2026 — Present',
     thesis:
-      'A marketplace that helps customers find nearby service providers.',
+      'The full Deelo product suite: customer apps and websites, a CRM, and the admin portals that run the marketplace.',
     contribution:
-      'I built the location matching logic, migrated the backend to TypeScript services, and released the Android app on Google Play.',
+      'I work across all of it: the web and Android apps, the CRM and admin portals, and the TypeScript backend and AWS setup behind them.',
     stack: ['TypeScript', 'GraphQL', 'React Native', 'MongoDB', 'AWS'],
     url: 'https://deelo.in/',
     kind: 'Full-time',
@@ -35,7 +35,7 @@ export const selectedWork: WorkItem[] = [
     context: 'Ecloto Designs · Full-time',
     period: 'Apr — Dec 2025',
     thesis:
-      'A professional networking platform with real-time messaging across web, Android and iOS.',
+      'Ecloto’s product: a professional networking platform with real-time messaging across web, Android and iOS.',
     contribution:
       'I designed the data models and REST APIs, built direct and group chat over WebSockets, and added push notifications.',
     stack: ['TypeScript', 'Bun.js', 'WebSockets', 'React Native', 'DigitalOcean'],
