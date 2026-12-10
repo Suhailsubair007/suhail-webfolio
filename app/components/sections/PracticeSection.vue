@@ -51,7 +51,7 @@ const pad = (n: number) => String(n).padStart(2, '0')
                 >&#8599;</span>
               </span>
 
-              <span class="mt-auto pt-14">
+              <span class="mt-auto pt-8 sm:pt-14">
                 <span class="card-title block font-display font-black">{{ item.label }}</span>
                 <span class="mt-3 block max-w-[28ch] leading-relaxed opacity-70">{{ item.value }}</span>
               </span>
@@ -162,8 +162,14 @@ const pad = (n: number) => String(n).padStart(2, '0')
 </template>
 
 <style scoped>
+/* Tall, airy cards in the grid; on a phone, where they stack, compact. */
+@media (width >= 40rem) {
+  .card {
+    min-height: clamp(17rem, 34vh, 21rem);
+  }
+}
+
 .card {
-  min-height: clamp(17rem, 34vh, 21rem);
   transition:
     background-color 350ms var(--ease-out-quint),
     color 350ms var(--ease-out-quint);

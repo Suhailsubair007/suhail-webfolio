@@ -6,16 +6,20 @@ import { about, hero, profile } from '#shared/content'
   <section id="about" data-sheet data-snap class="sheet">
     <div data-sheet-inner class="relative overflow-clip bg-surface pt-[clamp(4rem,12vh,8rem)] pb-section">
       <div class="page">
-        <SectionHead title="about" :subtitle="`${profile.name} · ${profile.role}`">
+        <SectionHead title="about" :subtitle="profile.role">
           <template #mark>
-            <img
-              :src="profile.avatar"
-              alt=""
-              width="56"
-              height="56"
-              loading="lazy"
-              class="size-14 rounded-full border border-line bg-ink-700 object-cover object-top"
-            >
+            <picture>
+              <source type="image/avif" srcset="/img/avatar-112.avif">
+              <img
+                src="/img/avatar-112.webp"
+                alt=""
+                width="56"
+                height="56"
+                loading="lazy"
+                decoding="async"
+                class="size-14 rounded-full border border-line bg-ink-700 object-cover object-top"
+              >
+            </picture>
             <span aria-hidden="true" class="live-dot absolute right-0 bottom-0 size-3.5 rounded-full border-2 border-surface bg-acc-2" />
           </template>
           <template #aside>

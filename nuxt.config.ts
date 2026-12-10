@@ -18,6 +18,19 @@ export default defineNuxtConfig({
         { name: 'theme-color', content: '#040807' },
         { name: 'color-scheme', content: 'dark' },
       ],
+      script: [
+        // Reveal bootstrap. Sections fade in as they scroll into view, and
+        // waiting for the app bundle to do that left them blank on a slow
+        // connection. This runs straight from the HTML instead: it opts the
+        // page into the hidden state (html.rv, see motion.css) and reveals
+        // each [data-reveal] on sight. The bundle's directive takes over
+        // for anything rendered later.
+        {
+          key: 'reveal-boot',
+          tagPosition: 'head',
+          innerHTML: `(function(){var d=document.documentElement;if(!('IntersectionObserver' in window))return;d.classList.add('rv');function go(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-revealed');io.unobserve(e.target)}})},{threshold:0.12,rootMargin:'0px 0px -10% 0px'});document.querySelectorAll('[data-reveal]').forEach(function(el){io.observe(el)})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})()`,
+        },
+      ],
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
         { rel: 'icon', type: 'image/png', sizes: '64x64', href: '/favicon.png' },
@@ -38,7 +51,13 @@ export default defineNuxtConfig({
     '/**': { prerender: true },
   },
 
-  experimental: { payloadExtraction: false },
+  experimental: {
+    payloadExtraction: false,
+    // Case-study chunks load when a link is hovered or touched, not as soon
+    // as it scrolls into view: no spending a slow connection on pages the
+    // visitor may never open.
+    defaults: { nuxtLink: { prefetchOn: { visibility: false, interaction: true } } },
+  },
   compatibilityDate: '2026-09-01',
 
   nitro: {
