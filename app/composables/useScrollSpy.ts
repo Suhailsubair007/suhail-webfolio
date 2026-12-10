@@ -1,45 +1,72 @@
+/**
+ * Which section is "current": the last one whose natural top has passed 45%
+ * of the viewport. Measured against natural positions rather than with an
+ * IntersectionObserver, because stacked sheets are sticky and a covered sheet
+ * never actually leaves the viewport.
+ */
 export function useScrollSpy(ids: string[]) {
   const activeId = ref('')
 
   if (import.meta.server) return { activeId, lock: () => {} }
 
   let unlockAt = 0
-  let observer: IntersectionObserver | undefined
+  let tops: { id: string, top: number }[] = []
+  let frame = 0
+  let resizeObserver: ResizeObserver | undefined
 
-  function lock(id: string) {
-    activeId.value = id
-    unlockAt = Date.now() + 600
+  function naturalTop(el: HTMLElement) {
+    if (getComputedStyle(el).position !== 'sticky') {
+      return el.getBoundingClientRect().top + window.scrollY
+    }
+    const { position, top: pinnedTop } = el.style
+    el.style.position = 'static'
+    const top = el.getBoundingClientRect().top + window.scrollY
+    el.style.position = position
+    el.style.top = pinnedTop
+    return top
+  }
+
+  function measure() {
+    tops = ids
+      .map(id => document.getElementById(id))
+      .filter((el): el is HTMLElement => Boolean(el))
+      .map(el => ({ id: el.id, top: naturalTop(el) }))
+      .sort((a, b) => a.top - b.top)
+    evaluate()
+  }
+
+  function evaluate() {
+    if (Date.now() < unlockAt) return
+    const line = window.scrollY + window.innerHeight * 0.45
+    const atBottom = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
+    let current = ''
+    for (const { id, top } of tops) {
+      if (top <= line) current = id
+    }
+    if (atBottom && tops.length) current = tops.at(-1)!.id
+    activeId.value = current
   }
 
   function onScroll() {
-    if (Date.now() < unlockAt) return
-    const atBottom
-      = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2
-    if (atBottom && ids.length) activeId.value = ids[ids.length - 1]!
+    cancelAnimationFrame(frame)
+    frame = requestAnimationFrame(evaluate)
+  }
+
+  function lock(id: string) {
+    activeId.value = id
+    unlockAt = Date.now() + 1200
   }
 
   onMounted(() => {
-    observer = new IntersectionObserver(
-      (entries) => {
-        if (Date.now() < unlockAt) return
-        for (const entry of entries) {
-          if (entry.isIntersecting) activeId.value = entry.target.id
-        }
-      },
-      { rootMargin: '-45% 0px -50% 0px', threshold: 0 },
-    )
-
-    for (const id of ids) {
-      const el = document.getElementById(id)
-      if (el) observer.observe(el)
-    }
-
+    measure()
+    resizeObserver = new ResizeObserver(measure)
+    resizeObserver.observe(document.body)
     window.addEventListener('scroll', onScroll, { passive: true })
-    onScroll()
   })
 
   onScopeDispose(() => {
-    observer?.disconnect()
+    resizeObserver?.disconnect()
+    cancelAnimationFrame(frame)
     window.removeEventListener('scroll', onScroll)
   })
 

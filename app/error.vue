@@ -11,24 +11,34 @@ useHead({ title: isNotFound.value ? 'Page not found' : 'Something went wrong' })
 <template>
   <div class="flex min-h-screen flex-col bg-surface">
     <main class="page flex flex-1 flex-col justify-center py-section">
-      <p class="label">{{ error.statusCode }}</p>
+      <p class="eyebrow text-fg">
+        Error {{ error.statusCode }}
+      </p>
 
-      <h1 class="mt-8 max-w-[16ch] text-3xl text-fg">
-        {{ isNotFound ? 'This page doesn’t exist.' : 'Something went wrong.' }}
+      <h1 class="error-title mt-6 font-display font-black lowercase text-chrome">
+        {{ isNotFound ? 'page not found' : 'something broke' }}
       </h1>
 
-      <p class="mt-6 max-w-prose text-lg text-fg-muted">
+      <p class="mt-8 max-w-bio text-body text-fg-muted">
         {{ isNotFound
           ? 'The link may be out of date, or the page may have moved.'
           : 'An unexpected error occurred. Trying again usually helps.' }}
       </p>
 
       <div class="mt-10">
-        <AppButton to="/" @click="clearError({ redirect: '/' })">
-          Back to the portfolio
-          <span aria-hidden="true" class="arrow">&#8594;</span>
-        </AppButton>
+        <button type="button" class="pill-glow" @click="clearError({ redirect: '/' })">
+          Back to the index <span aria-hidden="true">&#8594;</span>
+        </button>
       </div>
     </main>
   </div>
 </template>
+
+<style scoped>
+.error-title {
+  font-size: clamp(3.5rem, 12vw, 11rem);
+  line-height: 0.86;
+  letter-spacing: -0.055em;
+  padding-bottom: 0.08em;
+}
+</style>

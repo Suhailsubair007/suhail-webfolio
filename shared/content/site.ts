@@ -6,7 +6,7 @@ export const site = {
   description:
     'Suhail Subair is a full stack developer in Kochi, India. Explore his work on TypeScript APIs, Next.js websites, and React Native apps.',
   locale: 'en_IN',
-  themeColor: '#0a0908',
+  themeColor: '#040807',
   ogImage: '/og.png',
   ogImageAlt: 'Suhail Subair — Full Stack Developer, Kochi, India',
   keywords: [
@@ -27,8 +27,8 @@ export const site = {
 } as const
 
 export const navigation: NavItem[] = [
-  { label: 'About', href: '#about' },
-  { label: 'Experience', href: '#experience' },
   { label: 'Work', href: '#work' },
+  { label: 'Practice', href: '#practice' },
+  { label: 'About', href: '#about' },
   { label: 'Contact', href: '#contact' },
 ]

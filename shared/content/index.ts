@@ -4,10 +4,10 @@ import { projects } from './projects'
 import { selectedWork } from './work'
 
 export { site, navigation } from './site'
-export { profile, socials, about, contactCta } from './profile'
+export { profile, socials, about, contactCta, hero } from './profile'
 export { experience } from './experience'
 export { projects } from './projects'
-export { skills, topSkills } from './skills'
+export { skills, topSkills, specimen } from './skills'
 export { education, achievements } from './credentials'
 export { selectedWork, type WorkItem } from './work'
 

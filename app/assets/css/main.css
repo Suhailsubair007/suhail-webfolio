@@ -13,139 +13,93 @@
 
 @theme {
   /* ---------------------------------------------------------------- */
-  /* Ground — cool, blue-cast near-black. Warm type sits on top of it, */
-  /* and that temperature mismatch is what keeps the page from reading */
-  /* as the usual warm-black-plus-gold treatment.                      */
+  /* "Monolith": green-tinted black field, off-white paper sheets,     */
+  /* a chrome headline gradient and one electric-green accent.         */
   /* ---------------------------------------------------------------- */
-  --color-ink-900: #0b0d10; /* page */
-  --color-ink-800: #111418; /* raised, used sparingly */
-  --color-ink-700: #191d23;
-  --color-rule: #23282f; /* hairline */
-  --color-rule-strong: #333a43;
+  --color-ink-900: #040807; /* page */
+  --color-ink-800: #07100d; /* raised panels */
+  --color-ink-700: #0c1814; /* cards inside framed sections */
+  --color-line: rgb(214 235 225 / 0.14);
+  --color-paper: #f1f2ee;
+  --color-paper-ink: #0a0f0d;
+  --color-acc-1: #6bffb8;
+  --color-acc-2: #1fd47f;
+  --color-acc-3: #0a7a4a;
 
-  /* ---------------------------------------------------------------- */
-  /* Type — warm bone. Contrast ratios against --color-ink-900.        */
-  /* ---------------------------------------------------------------- */
-  --color-bone: #edeae3; /* 15.1:1  headings and body */
-  --color-bone-dim: #a8adb4; /*  8.4:1  secondary copy */
-  --color-bone-mute: #7b828b; /*  5.0:1  AA — metadata, labels */
+  /* Text on dark */
+  --color-fg: #e6ece9;
+  --color-fg-muted: #8e9c96;
+  --color-fg-dim: #55635d;
 
-  /* ---------------------------------------------------------------- */
-  /* Accent. Reserved for interaction: hover underline, focus ring,    */
-  /* active nav. Never a fill, a border, a glow or a heading colour.   */
-  /* The primary action is bone, not amber — restraint is the point.   */
-  /* ---------------------------------------------------------------- */
-  --color-amber: #e5b45c; /* 9.1:1 */
-
-  /* ---------------------------------------------------------------- */
-  /* Semantic layer — components reference only these.                 */
-  /* ---------------------------------------------------------------- */
+  /* Semantic aliases used across components. */
   --color-surface: var(--color-ink-900);
   --color-surface-raised: var(--color-ink-800);
-  --color-border: var(--color-rule);
-  --color-border-strong: var(--color-rule-strong);
-  --color-fg: var(--color-bone);
-  --color-fg-muted: var(--color-bone-dim);
-  --color-fg-subtle: var(--color-bone-mute);
-  /* Accent as text. */
-  --color-accent: var(--color-amber);
-  /* Accent as a fill, with the colour that sits legibly on top of it. The two
-     cannot be the same token: an amber readable as text on ink is not the
-     amber readable as a button behind dark text. */
-  --color-accent-solid: var(--color-amber);
+  --color-border: var(--color-line);
+  --color-border-strong: rgb(214 235 225 / 0.28);
+  --color-fg-subtle: var(--color-fg-muted);
+  --color-accent: var(--color-acc-1);
+  --color-accent-solid: var(--color-acc-2);
   --color-on-accent: var(--color-ink-900);
 
-  /* ---------------------------------------------------------------- */
-  /* One family. A second face — and especially a monospace — is what  */
-  /* makes a portfolio read as a developer template.                   */
-  /* ---------------------------------------------------------------- */
-  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system,
-    "Segoe UI", sans-serif;
-  /* Used once, on the email address. A single deliberate flourish reads as a
-     choice; a second face used everywhere would read as indecision. */
-  --font-display: "Fraunces", ui-serif, Georgia, "Times New Roman", serif;
+  /* Two families: an ultra-heavy grotesk for display and Geist for text,
+     plus Geist Mono for numbers and labels. */
+  --font-display: "Archivo", "Arial Black", ui-sans-serif, sans-serif;
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
-  /* ---------------------------------------------------------------- */
-  /* Fluid scale, 320px → 1440px. Tailwind's static scale is dropped   */
-  /* first so nothing can silently fall back to a fixed size.          */
-  /* Root font-size stays at the browser default of 16px.              */
-  /* ---------------------------------------------------------------- */
+  /* Fluid scale. Tailwind's static scale is dropped first. */
   --text-*: initial;
-  --text-meta: 0.75rem; /* 12 — labels, rail */
+  --text-micro: 0.6875rem; /* 11 */
+  --text-meta: 0.75rem; /* 12 */
   --text-xs: clamp(0.8125rem, 0.795rem + 0.089vw, 0.875rem);
   --text-sm: clamp(0.875rem, 0.857rem + 0.089vw, 0.9375rem);
   --text-base: clamp(1rem, 0.982rem + 0.089vw, 1.0625rem);
+  --text-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem); /* 17 → 19 */
   --text-lg: clamp(1.0625rem, 1.009rem + 0.268vw, 1.25rem);
   --text-xl: clamp(1.25rem, 1.18rem + 0.35vw, 1.5rem);
   --text-2xl: clamp(1.5rem, 1.36rem + 0.7vw, 2rem);
   --text-3xl: clamp(1.875rem, 1.6rem + 1.38vw, 2.875rem);
+  --text-number: clamp(3rem, 6vw, 5.5rem);
+  --text-section: clamp(3.5rem, 11vw, 11.25rem);
+  --text-hero: clamp(4.5rem, 16vw, 14.5rem);
 
   --text-base--line-height: 1.65;
+  --text-body--line-height: 1.55;
   --text-lg--line-height: 1.6;
   --text-xl--line-height: 1.4;
   --text-2xl--line-height: 1.18;
   --text-2xl--letter-spacing: -0.018em;
   --text-3xl--line-height: 1.15;
   --text-3xl--letter-spacing: -0.022em;
+  --text-section--line-height: 0.86;
+  --text-section--letter-spacing: -0.04em;
+  --text-hero--line-height: 0.86;
+  --text-hero--letter-spacing: -0.055em;
 
-  /* ---------------------------------------------------------------- */
-  /* Rhythm                                                            */
-  /* ---------------------------------------------------------------- */
-  --spacing-gutter: clamp(1.25rem, 0.688rem + 2.813vw, 4rem); /* 20 → 64 */
-  --spacing-section: clamp(2.75rem, 2.35rem + 2vw, 4.125rem); /* 44 → 66 */
+  /* Rhythm */
+  --spacing-gutter: clamp(1rem, 2vw, 2rem);
+  --spacing-section: clamp(6rem, 14vh, 11.25rem);
   --spacing-header: 4.5rem;
-  /* Width of the metadata rail — the page's structural signature. */
   --spacing-rail: 11rem;
 
-  --container-page: 82rem;
+  --container-page: 90rem; /* 1440 */
   --container-prose: 60ch;
+  --container-bio: 46ch;
+
+  --radius-pill: 999px;
+  --radius-card: 28px;
+  --radius-media: 14px;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-
-/*
- * Light theme.
- *
- * Not an inversion. The dark theme is a cool ground under warm type; this is
- * its counterpart — cool paper under warm ink — so the same temperature
- * tension survives the switch.
- *
- * Contrast is matched deliberately, not approximated: fg 16.20:1 against
- * 16.20:1, muted 8.40 against 8.62, subtle 4.97 against 5.01. The two themes
- * are equally readable rather than one being a courtesy.
- *
- * Keyed only off [data-theme] because the inline head script always resolves a
- * value before first paint. With JavaScript disabled the page stays dark,
- * which is the site's default identity.
- */
-:root[data-theme="light"] {
-  color-scheme: light;
-
-  --color-surface: #f5f6f7;
-  --color-surface-raised: #ffffff;
-  --color-border: #e1e4e7;
-  --color-border-strong: #c9cdd2;
-
-  --color-fg: #1b1917; /* 16.20:1 */
-  --color-fg-muted: #4b4844; /*  8.40:1 */
-  --color-fg-subtle: #6e6a64; /*  4.97:1 — AA */
-
-  --color-accent: #7a5c1c; /*  5.75:1 — AA as text */
-  --color-accent-solid: #e0a83f; /* 8.22:1 behind --color-on-accent */
-  --color-on-accent: #1b1917;
-}
-
-:root[data-theme="light"] ::-webkit-scrollbar-track {
-  background: var(--color-surface);
-}
-
-:root[data-theme="light"] ::-webkit-scrollbar-thumb {
-  background: var(--color-border-strong);
+  --ease-quart: cubic-bezier(0.76, 0, 0.24, 1);
 }
 
 :root {
+  /* The signature: headline chrome. */
+  --chrome: linear-gradient(180deg, #f4f7f5 0%, #c9d4cf 45%, #8fa39a 100%);
+  --acc-glow: 0 0 0 1px rgb(107 255 184 / 0.55), 0 0 24px rgb(31 212 127 / 0.35);
+
   --duration-fast: 140ms;
   --duration-base: 240ms;
   --duration-reveal: 640ms;
@@ -156,6 +110,15 @@
     color-scheme: dark;
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+  }
+
+  /* Past 1440px the layout grows as a whole rather than floating in a
+     column: the root size tracks the width (16px at 1440, about 22px at
+     2560), bounded by the height for short ultrawide screens, and capped. */
+  @media (width >= 90rem) {
+    html {
+      font-size: clamp(100%, min(0.5rem + 0.555vw, 1.6vh), 150%);
+    }
   }
 
   body {
@@ -210,7 +173,7 @@
   }
 
   ::-webkit-scrollbar-thumb {
-    background: var(--color-rule);
+    background: var(--color-line);
   }
 }
 
@@ -222,85 +185,105 @@
   padding-inline: var(--spacing-gutter);
 }
 
-/*
- * The metadata rail: a narrow left column of secondary information against a
- * wide right column of content. This is the page's structural signature, and
- * it encodes the hierarchy rather than decorating it — technology and dates
- * are literally secondary, in space as well as in weight.
- *
- * Collapses to a single stacked column below the `md` breakpoint.
- */
-@utility rail {
-  display: grid;
-  gap: 1.5rem 3rem;
-  grid-template-columns: 1fr;
+/* ------------------------------------------------------------------ */
+/* Monolith utilities                                                  */
+/* ------------------------------------------------------------------ */
 
-  @media (width >= 48rem) {
-    grid-template-columns: var(--spacing-rail) minmax(0, 1fr);
-    gap: 0 3rem;
-  }
+/* Fill text with the chrome gradient. */
+@utility text-chrome {
+  background: var(--chrome);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-/* Small caps metadata. Used for labels, years, locations, technologies. */
-@utility label {
-  font-size: var(--text-meta);
-  line-height: 1.5;
-  letter-spacing: 0.09em;
+/* Section labels: micro type at semibold, led by a short accent dash
+   (replaces the old "//" prefix). Colour comes from a text class. */
+@utility eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75em;
+  font-size: var(--text-micro);
+  font-weight: 600;
+  line-height: 1.45;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-fg-subtle);
+
+  &::before {
+    content: "";
+    flex: none;
+    width: 1.25rem;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--color-acc-2);
+  }
 }
 
-/* A label in the accent — section markers, eyebrows and dates. */
-@utility label-accent {
-  font-size: var(--text-meta);
-  line-height: 1.5;
-  letter-spacing: 0.09em;
+/* Corner micro-copy: 11px, uppercase, widely tracked. */
+@utility micro {
+  font-size: var(--text-micro);
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--color-accent);
 }
 
-/*
- * A link that draws its own underline on hover — the accent's main job.
- * `background-size` animates on the compositor; `text-decoration` cannot.
- */
-@utility underline-sweep {
-  background-image: linear-gradient(var(--color-accent), var(--color-accent));
-  background-repeat: no-repeat;
-  background-position: 0 100%;
-  background-size: 0% 1px;
-  transition: background-size var(--duration-base) var(--ease-out-expo);
+/* Small pill with the gradient-green glow border. */
+@utility pill-glow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  height: 2.5rem;
+  padding-inline: 1.25rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-ink-800);
+  box-shadow: var(--acc-glow);
+  font-size: var(--text-micro);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-fg);
+  transition:
+    transform 400ms var(--ease-out-expo),
+    box-shadow 400ms var(--ease-out-expo);
 
-  &:hover,
-  &:focus-visible {
-    background-size: 100% 1px;
+  &:hover {
+    transform: translate3d(0, -2px, 0);
+    box-shadow:
+      0 0 0 1px rgb(107 255 184 / 0.8),
+      0 0 36px rgb(31 212 127 / 0.5);
   }
 }
 
-/*
- * Rail technologies: inline on mobile where the rail is full-width, stacked on
- * desktop where it is a narrow column. See RailStack.vue.
- */
-@utility rail-stack {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: 0.5rem;
-  margin-top: 0.75rem;
+/* Outline pill for secondary actions. */
+@utility pill-outline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.5rem;
+  padding-inline: 1.1rem;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-micro);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--color-fg);
+  white-space: nowrap;
+  transition:
+    transform 400ms var(--ease-out-expo),
+    border-color 250ms var(--ease-out-quint),
+    box-shadow 400ms var(--ease-out-expo);
 
-  & li:not(:last-child)::after {
-    content: "\00B7";
-    margin-left: 0.5rem;
+  &:hover {
+    transform: translate3d(0, -2px, 0);
+    border-color: rgb(107 255 184 / 0.6);
+    box-shadow: 0 0 18px rgb(31 212 127 / 0.25);
   }
+}
 
-  @media (width >= 48rem) {
-    display: block;
-    margin-top: 1.5rem;
-
-    & li {
-      line-height: 1.55;
-    }
-
-    & li:not(:last-child)::after {
-      content: none;
-    }
-  }
+/* Stacked sheets: sticky, with `top` set at runtime by useStackedSheets. */
+@utility sheet {
+  position: sticky;
+  top: 0;
 }

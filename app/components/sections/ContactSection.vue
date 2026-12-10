@@ -1,92 +1,96 @@
 <script setup lang="ts">
-import { contactCta, profile, socials } from '#shared/content'
-
-const channels = computed(() => [
-  ...socials
-    .filter(social => social.icon !== 'mail')
-    .map(social => ({
-      label: social.label,
-      value: social.handle,
-      href: social.href,
-      icon: social.icon,
-    })),
-  {
-    label: 'Resume',
-    value: 'PDF',
-    href: profile.resumeUrl,
-    icon: 'download' as const,
-  },
-])
+import { contactCta, profile } from '#shared/content'
 </script>
 
 <template>
-  <section id="contact" class="page py-section">
-    <SectionLabel v-reveal text="Contact" />
+  <section id="contact" data-snap class="relative overflow-clip rounded-t-card bg-paper text-paper-ink">
+    <div class="page pt-section pb-16">
+      <p class="eyebrow text-paper-ink">
+        Contact
+      </p>
 
-    <div class="mt-7 grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.85fr)] lg:gap-14">
-      <div v-reveal>
-        <h3 class="text-2xl text-fg">
-          {{ contactCta.heading }}
-        </h3>
+      <h2 v-reveal class="contact-headline mt-6 font-display font-black lowercase text-paper-ink">
+        <span v-for="(line, i) in contactCta.headline" :key="i" class="block" :class="{ 'text-right': i > 0 }">{{ line }}</span>
+      </h2>
 
-        <p class="mt-6 max-w-prose text-lg text-fg-muted">
-          {{ contactCta.body }}
-        </p>
+      <div class="mt-[clamp(3rem,8vh,6rem)] grid gap-10 border-t border-paper-ink/15 pt-10 md:grid-cols-2">
+        <div v-reveal>
+          <p class="eyebrow text-paper-ink">
+            {{ contactCta.heading }}
+          </p>
+          <p class="mt-4 max-w-bio text-body text-paper-ink/80">
+            {{ contactCta.body }}
+          </p>
+          <p class="micro mt-6 text-paper-ink/60">
+            {{ profile.availability }}
+          </p>
+        </div>
 
-        <p class="mt-6">
+        <div v-reveal="{ delay: 80 }" class="flex flex-col items-start gap-6 md:items-end">
           <a
             :href="`mailto:${profile.email}`"
-            class="group inline-flex items-baseline gap-3 text-fg"
-          >
-            <span class="underline-sweep font-display text-xl italic">{{ profile.email }}</span>
-            <span aria-hidden="true" class="arrow text-accent">&#8594;</span>
-          </a>
-        </p>
-      </div>
-
-      <div v-reveal="{ delay: 90 }">
-        <ul class="border-t border-border">
-          <li v-for="channel in channels" :key="channel.label">
-            <a
-              :href="channel.href"
-              target="_blank"
-              rel="noopener noreferrer"
-              :aria-label="`${channel.label}: ${channel.value} (opens in a new tab)`"
-              class="group flex items-center gap-4 border-b border-border py-4 transition-colors duration-[var(--duration-base)] hover:border-border-strong"
-            >
-              <AppIcon
-                :name="channel.icon"
-                :size="17"
-                class="shrink-0 text-fg-subtle transition-colors group-hover:text-accent"
-              />
-              <span class="w-20 shrink-0 text-sm text-fg-subtle">{{ channel.label }}</span>
-              <span class="min-w-0 flex-1 truncate text-fg transition-colors group-hover:text-accent">
-                {{ channel.value }}
-              </span>
-              <span aria-hidden="true" class="arrow shrink-0 text-fg-subtle">&#8594;</span>
+            class="email font-display font-extrabold tracking-[-0.03em] break-all"
+          >{{ profile.email }}</a>
+          <div class="flex flex-wrap items-center gap-3">
+            <CopyButton :value="profile.email" />
+            <a :href="profile.resumeUrl" target="_blank" rel="noopener noreferrer" class="pill-paper">
+              Resume <span aria-hidden="true">&#8599;</span><span class="sr-only">(opens in a new tab)</span>
             </a>
-          </li>
-        </ul>
-
-        <dl class="mt-8 space-y-4">
-          <div class="flex gap-4">
-            <dt class="w-24 shrink-0 text-sm text-fg-subtle">
-              Based in
-            </dt>
-            <dd class="text-sm text-fg-muted">
-              {{ profile.location }}
-            </dd>
           </div>
-          <div class="flex gap-4">
-            <dt class="w-24 shrink-0 text-sm text-fg-subtle">
-              Available
-            </dt>
-            <dd class="text-sm text-fg-muted">
-              {{ profile.availability }}
-            </dd>
-          </div>
-        </dl>
+        </div>
       </div>
     </div>
   </section>
 </template>
+
+<style scoped>
+.contact-headline {
+  font-size: clamp(4.5rem, 14.5vw, 15rem);
+  line-height: var(--text-hero--line-height);
+  letter-spacing: var(--text-hero--letter-spacing);
+}
+
+@media (width < 48rem) {
+  .contact-headline {
+    font-size: 17vw;
+  }
+}
+
+.email {
+  font-size: clamp(1.5rem, 1rem + 2.2vw, 2.75rem);
+  line-height: 1.1;
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: no-repeat;
+  background-position: 0 100%;
+  background-size: 100% 2px;
+  padding-bottom: 0.1em;
+  transition: background-size 400ms var(--ease-out-expo);
+}
+
+.email:hover {
+  background-size: 0% 2px;
+  background-position: 100% 100%;
+}
+
+.pill-paper {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.5rem;
+  padding-inline: 1.1rem;
+  border: 1px solid rgb(10 15 13 / 0.25);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-micro);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  transition:
+    transform 400ms var(--ease-out-expo),
+    border-color 250ms var(--ease-out-quint);
+}
+
+.pill-paper:hover {
+  transform: translate3d(0, -2px, 0);
+  border-color: var(--color-paper-ink);
+}
+</style>

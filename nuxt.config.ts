@@ -13,27 +13,15 @@ export default defineNuxtConfig({
   app: {
     head: {
       htmlAttrs: { lang: 'en' },
+      viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
       meta: [
-        { name: 'theme-color', content: '#0a0908' },
+        { name: 'theme-color', content: '#040807' },
         { name: 'color-scheme', content: 'dark' },
       ],
       link: [
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
         { rel: 'icon', type: 'image/png', sizes: '64x64', href: '/favicon.png' },
         { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
-      ],
-      script: [
-        {
-          innerHTML:
-            '(function(){try{var t=localStorage.getItem("theme");'
-            + 'if(t!=="light"&&t!=="dark"){t=matchMedia("(prefers-color-scheme: light)").matches?"light":"dark"}'
-            + 'document.documentElement.dataset.theme=t;'
-            + 'var m=document.querySelector(\'meta[name="theme-color"]\');'
-            + 'if(m)m.setAttribute("content",t==="light"?"#f5f6f7":"#0b0d10")'
-            + '}catch(e){}'
-            + '})()',
-          tagPosition: 'head',
-        },
       ],
     },
   },
@@ -77,8 +65,9 @@ export default defineNuxtConfig({
 
   fonts: {
     families: [
-      { name: 'Instrument Sans', provider: 'google', weights: [400, 500, 600], styles: ['normal'], preload: true },
-      { name: 'Fraunces', provider: 'google', weights: [400], styles: ['italic'] },
+      { name: 'Archivo', provider: 'google', weights: [800, 900], styles: ['normal'], preload: true },
+      { name: 'Geist', provider: 'google', weights: [400, 500, 600], styles: ['normal'], preload: true },
+      { name: 'Geist Mono', provider: 'google', weights: [400, 500], styles: ['normal'] },
     ],
     defaults: { subsets: ['latin'] },
   },

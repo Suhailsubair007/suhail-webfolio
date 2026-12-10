@@ -44,6 +44,9 @@ const websiteLd = {
   'description': site.description,
 }
 
+const root = useTemplateRef<HTMLElement>('root')
+useStackedSheets(root)
+
 usePageSeo({
   title: site.title,
   description: site.description,
@@ -54,10 +57,12 @@ usePageSeo({
 </script>
 
 <template>
-  <HeroSection />
-  <AboutSection />
-  <ExperienceSection />
-  <WorkSection />
-  <SkillsSection />
-  <ContactSection />
+  <div ref="root">
+    <HeroSection />
+    <SpecimenRibbon />
+    <AboutSection />
+    <PracticeSection />
+    <WorkSection />
+    <ContactSection />
+  </div>
 </template>
