@@ -1,9 +1,22 @@
-function headerOffset() {
-  const raw = getComputedStyle(document.documentElement).getPropertyValue('--spacing-header')
-  const parsed = Number.parseFloat(raw)
-  const rem = Number.parseFloat(getComputedStyle(document.documentElement).fontSize) || 16
-  return (Number.isNaN(parsed) ? 4.5 : parsed) * rem + 24
+/**
+ * Document offset of an element at its natural position. Stacked sheets are
+ * sticky, and a stuck sheet reports where it is pinned rather than where it
+ * lives, so stickiness is switched off for the measurement and restored in
+ * the same frame.
+ */
+function naturalTop(el: HTMLElement) {
+  if (getComputedStyle(el).position !== 'sticky') {
+    return el.getBoundingClientRect().top + window.scrollY
+  }
+  const { position, top: pinnedTop } = el.style
+  el.style.position = 'static'
+  const top = el.getBoundingClientRect().top + window.scrollY
+  el.style.position = position
+  el.style.top = pinnedTop
+  return top
 }
+
+const LAND_GAP = 24
 
 function prefersReducedMotion() {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -13,7 +26,9 @@ export function scrollToId(id: string) {
   const target = document.getElementById(id)
   if (!target) return false
 
-  const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY - headerOffset())
+  // Stop a little short, so a sheet's rounded top edge stays in view. The
+  // bar hides while scrolling down, so it needs no offset of its own.
+  const top = Math.max(0, naturalTop(target) - LAND_GAP)
 
   const lenis = (useNuxtApp() as { $lenis?: { scrollTo: (t: number, o?: object) => void } }).$lenis
   if (lenis && !prefersReducedMotion()) {
@@ -42,7 +57,9 @@ export default defineNuxtPlugin(() => {
 
     if (scrollToId(id)) {
       event.preventDefault()
-      history.replaceState(null, '', `#${id}`)
+      // Keep Vue Router's entries in history.state; replacing it with null
+      // makes the router warn and lose its saved scroll position.
+      history.replaceState({ ...history.state }, '', `#${id}`)
     }
   }
 
