@@ -11,8 +11,8 @@ import { hero, profile } from '#shared/content'
  *   4. corners — the status, a short bio and the call to action
  *
  * Two pieces of motion only: the words rise out of their masks, and the
- * portrait settles in. The headline drifts a little slower than the page as
- * the hero leaves.
+ * portrait settles in. With a mouse or trackpad, the headline also drifts a
+ * little slower than the page as the hero leaves.
  */
 
 // Each word gets an index so the rise staggers word by word.
@@ -47,6 +47,9 @@ let ctx: gsap.Context | undefined
 
 onMounted(() => {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+  // Mouse and trackpad only: on a phone the hero is short and scroll-linked
+  // work only competes with the swipe.
+  if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return
   if (!section.value || !title.value) return
 
   gsap.registerPlugin(ScrollTrigger)

@@ -61,9 +61,12 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
       :class="{ 'is-on': solid || menuOpen, 'is-hidden': hidden }"
     />
 
-    <!-- Difference blending keeps the bar legible over dark field and paper sheets alike. -->
+    <!-- Difference blending keeps the bar legible over dark field and paper
+         sheets alike. Wide screens only: on phones the dark backdrop is
+         always behind the bar once scrolled, and blending a fixed layer costs
+         a repaint of everything under it on every frame of a swipe. -->
     <header
-      class="site-header fixed inset-x-0 top-0 z-50 mix-blend-difference"
+      class="site-header fixed inset-x-0 top-0 z-50 md:mix-blend-difference"
       :class="{ 'is-hidden': hidden }"
       @focusin="hidden = false"
     >
@@ -149,11 +152,11 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
   transform: translate3d(0, -100%, 0);
 }
 
+/* Solid on phones; frosted only where a mouse or trackpad scrolls, since a
+   backdrop blur re-samples the page under it on every frame. */
 .header-backdrop {
   border-bottom: 1px solid var(--color-line);
-  background: rgb(4 8 7 / 0.9);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
-  backdrop-filter: blur(14px) saturate(140%);
+  background: rgb(4 8 7 / 0.97);
   opacity: 0;
   transition:
     opacity 300ms var(--ease-out-quint),
@@ -162,6 +165,14 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 
 .header-backdrop.is-on {
   opacity: 1;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .header-backdrop {
+    background: rgb(4 8 7 / 0.9);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    backdrop-filter: blur(14px) saturate(140%);
+  }
 }
 
 /* Underline: grows from the left on hover, stays while the section is in view. */

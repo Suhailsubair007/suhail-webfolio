@@ -18,6 +18,9 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
  */
 export default defineNuxtPlugin((nuxtApp) => {
   gsap.registerPlugin(ScrollTrigger)
+  // Mobile browsers resize the viewport whenever their address bar shows or
+  // hides. Recalculating every trigger then, mid-swipe, makes the page jump.
+  ScrollTrigger.config({ ignoreMobileResize: true })
 
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
   if (window.matchMedia('(hover: none) and (pointer: coarse)').matches) return

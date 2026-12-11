@@ -269,10 +269,44 @@
   }
 }
 
-/* Stacked sheets: sticky, with `top` set at runtime by useStackedSheets. */
+/* Stacked sheets: sticky, with `top` set at runtime by useStackedSheets.
+   Only with a mouse or trackpad on a wide screen. On phones and tablets the
+   sections stay in normal flow: Safari's address bar resizes the viewport
+   mid-swipe, and re-pinning tall sticky sections then makes the page jump
+   and stall under the finger. Keep this query in step with
+   STACK_QUERY in useStackedSheets. */
 @utility sheet {
-  position: sticky;
-  top: 0;
+  position: relative;
+
+  @media (width >= 48rem) and (hover: hover) and (pointer: fine) {
+    position: sticky;
+    top: 0;
+  }
+}
+
+/* Where sheets do not stack, each one still tucks its rounded top over the
+   end of the section before it, so the corners show that section rather
+   than a strip of page. */
+[data-sheet] + [data-sheet],
+[data-sheet] + #contact {
+  margin-top: calc(-1 * var(--radius-card));
+}
+
+@media (width >= 48rem) and (hover: hover) and (pointer: fine) {
+  [data-sheet] + [data-sheet],
+  [data-sheet] + #contact {
+    margin-top: 0;
+  }
+}
+
+/* The shade a covered sheet recedes under; its opacity is scrubbed. */
+.sheet-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 20;
+  background: #000;
+  opacity: 0;
+  pointer-events: none;
 }
 
 /* The one green dot on the site, and it means one thing: available. */
