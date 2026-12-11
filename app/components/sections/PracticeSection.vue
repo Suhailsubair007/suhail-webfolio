@@ -1,12 +1,16 @@
 <script setup lang="ts">
-import { about, achievements, education } from '#shared/content'
+import { about, achievements, education, specimen } from '#shared/content'
 
 /*
  * Practice, on paper: the four disciplines as an even grid of cells that
- * share hairlines, each naming where the work was done and linking to that
- * case study; then education and certifications side by side.
+ * share hairlines, each with the tools it is built with, where the work was
+ * done and a link to that case study; then education and certifications
+ * side by side.
  */
-const disciplines = about.focus
+const disciplines = about.focus.map(item => ({
+  ...item,
+  tools: specimen.filter(tool => tool.group === item.label),
+}))
 
 // Titles are stored as "Name — Issuer"; the issuer gets its own tag.
 const certifications = achievements.map((item) => {
@@ -35,7 +39,21 @@ const certifications = achievements.map((item) => {
             <p class="mt-3 mb-8 max-w-[28ch] leading-relaxed text-paper-ink/70">
               {{ item.value }}
             </p>
-            <p class="mt-auto flex items-center justify-between gap-3 border-t border-paper-ink/15 pt-5 text-sm">
+            <ul class="mt-auto flex items-center gap-3" :aria-label="`${item.label} tools`">
+              <li
+                v-for="tool in item.tools"
+                :key="tool.name"
+                :title="tool.name"
+              >
+                <span
+                  aria-hidden="true"
+                  class="logo"
+                  :style="{ '--logo': `url(/img/stack/${tool.logo}.svg)` }"
+                />
+                <span class="sr-only">{{ tool.name }}</span>
+              </li>
+            </ul>
+            <p class="mt-5 flex items-center justify-between gap-3 border-t border-paper-ink/15 pt-5 text-sm">
               <span class="text-paper-ink/65">At {{ item.where }}</span>
               <NuxtLink
                 :to="item.href"
@@ -147,6 +165,17 @@ const certifications = achievements.map((item) => {
   font-size: clamp(1.75rem, 9cqi, 2.75rem);
   line-height: 0.95;
   letter-spacing: -0.035em;
+}
+
+/* Logos are single-colour SVGs used as masks, so they follow the text. */
+.logo {
+  display: block;
+  width: 1.375rem;
+  aspect-ratio: 1;
+  background: currentColor;
+  opacity: 0.75;
+  -webkit-mask: var(--logo) center / contain no-repeat;
+  mask: var(--logo) center / contain no-repeat;
 }
 
 .cert-logo {
