@@ -3,6 +3,7 @@
   "framework": "nuxtjs",
   "buildCommand": "npm run generate",
   "installCommand": "npm ci",
+  "trailingSlash": false,
   "headers": [
     {
       "source": "/(.*)",

@@ -85,7 +85,7 @@ export const contactCta = {
  */
 export const hero = {
   headline: [['ideas,'], ['shipped.']],
-  label: 'Suhail Subair, full stack developer',
+  label: 'Suhail Subair, full stack developer in Kochi, India',
   // The outlined band that drifts behind the portrait.
   ghost: ['Full stack', 'Web', 'Mobile', 'Backend', 'Cloud'],
   status: 'Open to roles',

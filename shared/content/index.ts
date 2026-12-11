@@ -1,4 +1,5 @@
 import type { CaseStudy } from '../types/portfolio'
+import { caseStudyDetail } from './case-study-detail'
 import { experience } from './experience'
 import { projects } from './projects'
 import { selectedWork } from './work'
@@ -10,6 +11,12 @@ export { projects } from './projects'
 export { skills, topSkills, specimen } from './skills'
 export { education, achievements } from './credentials'
 export { selectedWork, type WorkItem } from './work'
+export { posts, findPost, postsFor } from './posts'
+
+/** A case study's search copy; every slug needs an entry in case-study-detail.ts. */
+function detailFor(slug: string, fallbackTitle: string, fallbackDescription: string) {
+  return caseStudyDetail[slug] ?? { seoTitle: fallbackTitle, seoDescription: fallbackDescription, overview: [] }
+}
 
 export const caseStudies: CaseStudy[] = [
   ...experience.map<CaseStudy>((role) => {
@@ -31,6 +38,7 @@ export const caseStudies: CaseStudy[] = [
       sections: role.bullets,
       links,
       location: role.location,
+      ...detailFor(role.id, role.company, role.summary),
     }
   }),
   ...projects.map<CaseStudy>(project => ({
@@ -43,6 +51,7 @@ export const caseStudies: CaseStudy[] = [
     stack: project.stack,
     sections: project.features.map(feature => ({ title: feature, description: '' })),
     links: project.links,
+    ...detailFor(project.id, project.name, project.description),
   })),
 ]
 

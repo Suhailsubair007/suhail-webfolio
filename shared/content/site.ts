@@ -1,14 +1,18 @@
 import type { NavItem } from '../types/portfolio'
 
 export const site = {
-  title: 'Suhail Subair — Full Stack Developer',
+  // The title search results show. Name first: name searches are the ones
+  // this site has to win; role and city cover the long-tail searches.
+  title: 'Suhail Subair — Full Stack Developer in Kochi, India',
   shortTitle: 'Suhail Subair',
   // Joins a page name to the site name in a tab title: "Deelo · Suhail Subair".
   titleSeparator: ' · ',
   // The home tab cycles through these once after load, then rests on the last.
-  tabTags: ['Full Stack Developer', 'Web · Mobile · Cloud', 'Product Engineer'],
+  // The last one is what a crawler that runs scripts reads as the title, so
+  // it carries the role people search for.
+  tabTags: ['Web · Mobile · Cloud', 'Product Engineer', 'Full Stack Developer'],
   description:
-    'Suhail Subair is a full stack developer in Kochi, India. Explore his work on TypeScript APIs, Next.js websites, and React Native apps.',
+    'Suhail Subair is a full stack developer in Kochi, India, building with TypeScript, Next.js, React Native and GraphQL. Open to startup and product roles.',
   locale: 'en_IN',
   themeColor: '#040807',
   ogImage: '/og.png',
@@ -27,7 +31,10 @@ export const site = {
     'Kerala',
     'India',
   ],
-  contentUpdatedAt: '2026-11-23',
+  /** Last change to the home page and case studies, for sitemap lastmod. */
+  contentUpdatedAt: '2026-12-11',
+  /** Language of the pages, as a BCP 47 tag for <html lang>. */
+  lang: 'en-IN',
 } as const
 
 export const navigation: NavItem[] = [

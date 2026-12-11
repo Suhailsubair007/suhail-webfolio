@@ -33,6 +33,11 @@ const year = new Date().getFullYear()
       </p>
 
       <ul class="flex flex-wrap gap-x-6 gap-y-2">
+        <li>
+          <NuxtLink to="/writing" class="nav-underline micro relative inline-flex h-8 items-center">
+            Writing
+          </NuxtLink>
+        </li>
         <li v-for="social in socials" :key="social.label">
           <a
             :href="social.href"

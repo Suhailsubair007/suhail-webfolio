@@ -1,5 +1,23 @@
 import tailwindcss from '@tailwindcss/vite'
-import { caseStudies } from './shared/content'
+import { marked } from 'marked'
+import type { Plugin } from 'vite'
+import { caseStudies, posts, site } from './shared/content'
+
+/**
+ * Turns `import body from './post.md'` into an HTML string at build time,
+ * so no Markdown parser ships to the browser.
+ */
+function markdown(): Plugin {
+  return {
+    name: 'portfolio:markdown',
+    enforce: 'pre',
+    async transform(source, id) {
+      if (!id.endsWith('.md')) return
+      const html = await marked.parse(source, { gfm: true })
+      return { code: `export default ${JSON.stringify(html)}`, map: null }
+    },
+  }
+}
 
 export default defineNuxtConfig({
 
@@ -12,7 +30,7 @@ export default defineNuxtConfig({
 
   app: {
     head: {
-      htmlAttrs: { lang: 'en' },
+      htmlAttrs: { lang: site.lang },
       viewport: 'width=device-width, initial-scale=1, viewport-fit=cover',
       meta: [
         { name: 'theme-color', content: '#040807' },
@@ -36,6 +54,7 @@ export default defineNuxtConfig({
         { rel: 'icon', type: 'image/svg+xml', href: '/favicon.svg' },
         { rel: 'icon', type: 'image/png', sizes: '64x64', href: '/favicon.png' },
         { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
+        { rel: 'alternate', type: 'application/rss+xml', title: `${site.shortTitle} — Writing`, href: '/feed.xml' },
       ],
     },
   },
@@ -68,13 +87,17 @@ export default defineNuxtConfig({
       routes: [
         '/',
         '/sitemap.xml',
+        '/feed.xml',
+        '/llms.txt',
+        '/writing',
         ...caseStudies.map(entry => `/work/${entry.slug}`),
+        ...posts.map(post => `/writing/${post.slug}`),
       ],
     },
   },
 
   vite: {
-    plugins: [tailwindcss()],
+    plugins: [tailwindcss(), markdown()],
   },
 
   typescript: { strict: true, typeCheck: false },

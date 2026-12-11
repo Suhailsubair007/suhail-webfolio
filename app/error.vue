@@ -7,6 +7,8 @@ const props = defineProps<{ error: NuxtError }>()
 const isNotFound = computed(() => props.error.statusCode === 404)
 
 useHead({
+  // Error pages are never worth indexing, whatever status the host sends.
+  meta: [{ name: 'robots', content: 'noindex' }],
   title: `${isNotFound.value ? 'Page not found' : 'Something went wrong'}${site.titleSeparator}${site.shortTitle}`,
 })
 </script>

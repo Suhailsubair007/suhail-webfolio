@@ -91,4 +91,26 @@ export interface CaseStudy {
   sections: ExperienceBullet[]
   links: ProjectLink[]
   location?: string
+  /** Search-result title, without the site name. */
+  seoTitle: string
+  /** Search-result snippet. */
+  seoDescription: string
+  /** Long-form body copy, one string per paragraph. */
+  overview: string[]
+}
+
+export interface Post {
+  slug: string
+  title: string
+  /** Search-result snippet and the summary on the writing index. */
+  description: string
+  /** ISO date, YYYY-MM-DD. */
+  publishedAt: string
+  /** ISO date of the last meaningful edit, if any. */
+  updatedAt?: string
+  tags: string[]
+  /** Slug of the case study the post comes out of, if any. */
+  caseStudy?: string
+  /** Estimated reading time. */
+  minutes: number
 }

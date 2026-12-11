@@ -28,6 +28,7 @@
     "@nuxt/fonts": "^0.14.0",
     "@tailwindcss/vite": "^4.3.3",
     "eslint": "^10.9.1",
+    "marked": "^18.4.1",
     "tailwindcss": "^4.3.3",
     "typescript": "~5.9.3",
     "vue-tsc": "^3.3.11"

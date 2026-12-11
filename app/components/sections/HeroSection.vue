@@ -141,11 +141,14 @@ onUnmounted(() => {
       </a>
 
       <!-- 3. Title -->
+      <!-- The page's one heading. The poster letters are decoration; the
+           heading's text is who this is, which is what screen readers announce
+           and what search engines read as the page's main topic. -->
       <h1
         ref="title"
-        :aria-label="hero.label"
         class="hero-title relative z-10 mt-4 font-display font-black lowercase md:mt-6"
       >
+        <span class="sr-only">{{ hero.label }}: {{ hero.headline.flat().join(' ') }}</span>
         <span
           v-for="(words, l) in lines"
           :key="l"
