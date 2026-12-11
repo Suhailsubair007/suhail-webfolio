@@ -1,5 +1,21 @@
 <script setup lang="ts">
-import { about, hero, profile } from '#shared/content'
+import { about, education, experience, hero, profile } from '#shared/content'
+
+const [current, previous] = experience
+const degree = education[0]
+
+// The quick-scan panel a recruiter reads first.
+const facts = [
+  current && { label: 'Currently', value: `${current.role}, ${shortName(current.company)}`, note: current.period },
+  previous && { label: 'Previously', value: `${previous.role}, ${shortName(previous.company)}`, note: previous.period },
+  degree && { label: 'Education', value: `${degree.degree} ${degree.field}, CUSAT`, note: degree.note },
+  { label: 'Based in', value: profile.location, note: profile.availability },
+].filter(Boolean) as { label: string, value: string, note?: string }[]
+
+/** "Deelo Business Services Private Limited" → "Deelo". */
+function shortName(company: string) {
+  return company.split(' ')[0]
+}
 </script>
 
 <template>
@@ -27,46 +43,63 @@ import { about, hero, profile } from '#shared/content'
           </template>
         </SectionHead>
 
-        <h3 v-reveal class="about-lead mt-[clamp(2.5rem,7vh,5rem)] max-w-[18ch] font-display font-black tracking-[-0.035em] text-fg">
-          {{ about.lead[0] }} <span class="text-chrome">{{ about.lead[1] }}</span>
-        </h3>
-
-        <div v-reveal="{ delay: 80 }" class="mt-12 grid md:mt-16 md:grid-cols-12 md:gap-8">
-          <div class="md:col-span-5 md:col-start-8">
-            <p class="text-body text-fg-muted">
-              {{ about.body }}
-            </p>
-            <div class="mt-8 flex flex-wrap items-center gap-3">
-              <a :href="profile.resumeUrl" target="_blank" rel="noopener noreferrer" class="pill-outline">
-                Resume <span aria-hidden="true">&#8599;</span><span class="sr-only">(opens in a new tab)</span>
+        <div class="mt-[clamp(2.5rem,7vh,4.5rem)] grid gap-12 lg:grid-cols-12 lg:gap-8">
+          <div class="lg:col-span-7">
+            <h3 v-reveal class="about-lead max-w-[20ch] font-display font-black tracking-[-0.035em] text-fg">
+              {{ about.lead[0] }} <span class="text-chrome">{{ about.lead[1] }}</span>
+            </h3>
+            <div v-reveal="{ delay: 80 }" class="mt-8 max-w-[60ch] space-y-5 text-body text-fg-muted md:mt-10">
+              <p v-for="para in about.intro" :key="para">
+                {{ para }}
+              </p>
+            </div>
+            <div v-reveal="{ delay: 140 }" class="mt-9 flex flex-wrap items-center gap-3">
+              <a :href="profile.resumeUrl" target="_blank" rel="noopener noreferrer" class="pill-glow">
+                Download resume <span aria-hidden="true">&#8599;</span><span class="sr-only">(opens in a new tab)</span>
               </a>
               <a :href="`mailto:${profile.email}`" class="pill-outline">
                 Email me <span aria-hidden="true">&#8599;</span>
               </a>
+              <a href="#work" class="pill-outline">
+                See my work <span aria-hidden="true">&#8595;</span>
+              </a>
             </div>
           </div>
+
+          <dl v-reveal="{ delay: 120 }" class="facts self-start rounded-3xl border border-line lg:col-span-5 lg:col-start-8 xl:col-span-4 xl:col-start-9">
+            <div v-for="fact in facts" :key="fact.label" class="fact grid gap-1 px-6 py-5 sm:grid-cols-[7.5rem_1fr] sm:gap-4">
+              <dt class="eyebrow pt-1 text-fg-muted">
+                {{ fact.label }}
+              </dt>
+              <dd>
+                <span class="block font-medium text-fg">{{ fact.value }}</span>
+                <span v-if="fact.note" class="mt-1 block text-sm text-fg-muted">{{ fact.note }}</span>
+              </dd>
+            </div>
+          </dl>
         </div>
 
         <div class="mt-16 md:mt-24">
           <p class="eyebrow text-fg">
-            How I work
+            Why hire me
           </p>
-          <dl class="mt-6 grid border-t border-line sm:grid-cols-2 lg:grid-cols-4">
-            <div
-              v-for="(item, i) in about.principles"
+          <ul class="mt-6 grid border-t border-line sm:grid-cols-2 lg:grid-cols-4">
+            <li
+              v-for="(item, i) in about.strengths"
               :key="item.title"
               v-reveal="{ delay: i * 60 }"
               class="border-b border-line py-6 sm:pr-6 lg:border-b-0"
               :class="{ 'lg:border-l lg:pl-6': i > 0 }"
             >
-              <dt class="font-display text-xl font-extrabold tracking-[-0.01em] text-fg uppercase">
+              <span class="font-mono text-xs text-acc-2">{{ String(i + 1).padStart(2, '0') }}</span>
+              <h4 class="mt-3 font-display text-xl font-extrabold tracking-[-0.01em] text-fg">
                 {{ item.title }}
-              </dt>
-              <dd class="mt-3 text-fg-muted">
+              </h4>
+              <p class="mt-3 text-fg-muted">
                 {{ item.text }}
-              </dd>
-            </div>
-          </dl>
+              </p>
+            </li>
+          </ul>
         </div>
       </div>
     </div>
@@ -103,7 +136,15 @@ import { about, hero, profile } from '#shared/content'
 }
 
 .about-lead {
-  font-size: clamp(2.5rem, 1.2rem + 5.2vw, 6.25rem);
-  line-height: 0.95;
+  font-size: clamp(2.25rem, 1.1rem + 3.6vw, 4.75rem);
+  line-height: 0.98;
+}
+
+.facts {
+  background: rgb(255 255 255 / 0.02);
+}
+
+.fact + .fact {
+  border-top: 1px solid var(--color-line);
 }
 </style>

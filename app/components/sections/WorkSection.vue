@@ -98,9 +98,19 @@ useGsap(section, () => {
                 <p class="text-2xl leading-snug font-medium tracking-[-0.02em] text-fg">
                   {{ item.thesis }}
                 </p>
-                <p class="mt-5 max-w-[52ch] leading-relaxed text-fg-muted">
-                  {{ item.contribution }}
-                </p>
+                <ul class="mt-7 grid gap-x-8 border-t border-line sm:grid-cols-2">
+                  <li
+                    v-for="point in item.highlights"
+                    :key="point.lead"
+                    class="border-b border-line py-4"
+                  >
+                    <span class="flex items-center gap-2.5 font-medium text-fg">
+                      <span aria-hidden="true" class="size-1.5 shrink-0 bg-acc-1" />
+                      {{ point.lead }}
+                    </span>
+                    <span class="mt-1.5 block text-sm leading-relaxed text-fg-muted">{{ point.text }}</span>
+                  </li>
+                </ul>
                 <a
                   v-if="item.url"
                   :href="item.url"

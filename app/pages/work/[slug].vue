@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { caseStudies, findCaseStudy, profile, selectedWork } from '#shared/content'
+import { caseStudies, findCaseStudy, postsFor, profile, selectedWork, site } from '#shared/content'
 
 const route = useRoute()
 const slug = computed(() => String(route.params.slug))
@@ -18,12 +18,51 @@ const entry = study.value!
 const work = selectedWork.find(item => item.slug === entry.slug)
 const index = caseStudies.findIndex(item => item.slug === entry.slug)
 const others = caseStudies.filter(item => item.slug !== entry.slug)
+const related = postsFor(entry.slug)
+
+const { public: { siteUrl } } = useRuntimeConfig()
+const path = `/work/${entry.slug}`
+const title = `${entry.seoTitle}${site.titleSeparator}${profile.name}`
+const name = work?.name ?? entry.title
 
 usePageSeo({
-  title: `${entry.title} — ${profile.name}`,
-  description: entry.summary,
-  path: `/work/${entry.slug}`,
+  title,
+  tabTitle: `${name}${site.titleSeparator}${site.shortTitle}`,
+  description: entry.seoDescription,
+  path,
   ogType: 'article',
+  article: { modifiedTime: site.contentUpdatedAt, tags: entry.stack },
+  breadcrumbs: [
+    { name: profile.name, path: '/' },
+    { name: `${name} case study`, path },
+  ],
+  jsonLd: [{
+    '@context': 'https://schema.org',
+    '@type': 'Article',
+    '@id': `${siteUrl}${path}#article`,
+    'headline': entry.seoTitle,
+    'description': entry.seoDescription,
+    'url': `${siteUrl}${path}`,
+    'mainEntityOfPage': `${siteUrl}${path}`,
+    'inLanguage': site.lang,
+    'dateModified': site.contentUpdatedAt,
+    'image': `${siteUrl}${site.ogImage}`,
+    'author': personRef(siteUrl),
+    'publisher': personRef(siteUrl),
+    'isPartOf': { '@id': websiteId(siteUrl) },
+    'keywords': entry.stack.join(', '),
+    'about': entry.kind === 'role'
+      ? {
+          '@type': 'Organization',
+          'name': entry.title,
+          'url': entry.links[0]?.href,
+        }
+      : {
+          '@type': 'SoftwareApplication',
+          'name': entry.title,
+          'applicationCategory': 'BusinessApplication',
+        },
+  }],
 })
 </script>
 
@@ -98,6 +137,17 @@ usePageSeo({
         </div>
       </dl>
 
+      <section v-if="entry.overview.length" class="mt-section grid gap-8 md:grid-cols-12" aria-labelledby="overview-title">
+        <h2 id="overview-title" class="eyebrow text-fg md:col-span-3">
+          Overview
+        </h2>
+        <div class="max-w-[64ch] space-y-5 text-body text-fg-muted md:col-span-9">
+          <p v-for="para in entry.overview" :key="para">
+            {{ para }}
+          </p>
+        </div>
+      </section>
+
       <section class="mt-section" aria-labelledby="scope-title">
         <h2 id="scope-title" class="eyebrow text-fg">
           {{ entry.kind === 'role' ? 'Key contributions' : 'Project scope' }}
@@ -118,6 +168,26 @@ usePageSeo({
             </p>
           </li>
         </ol>
+      </section>
+
+      <section v-if="related.length" class="mt-section" aria-labelledby="related-title">
+        <h2 id="related-title" class="eyebrow text-fg">
+          Related writing
+        </h2>
+        <ul class="mt-6 border-t border-line">
+          <li v-for="post in related" :key="post.slug">
+            <NuxtLink
+              :to="`/writing/${post.slug}`"
+              class="more-row group flex items-center justify-between gap-6 border-b border-line py-6"
+            >
+              <span>
+                <span class="block text-xl font-medium tracking-[-0.02em] text-fg">{{ post.title }}</span>
+                <span class="micro mt-2 block text-fg-muted">{{ post.minutes }} min read</span>
+              </span>
+              <span aria-hidden="true" class="more-arrow inline-flex size-11 shrink-0 items-center justify-center rounded-pill border border-line text-lg text-fg">&#8599;</span>
+            </NuxtLink>
+          </li>
+        </ul>
       </section>
 
       <nav aria-label="More work" class="mt-section">

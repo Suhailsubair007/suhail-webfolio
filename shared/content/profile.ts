@@ -41,13 +41,29 @@ export const socials: SocialLink[] = [
 
 export const about = {
   // Set large: the first part in white, the second in chrome.
-  lead: ['The hardest part of a feature', 'is rarely the code.'],
-  body: 'It’s knowing who it’s for, what the data really looks like, and what happens when it breaks. I work that out first, then build it end to end, from the database to the screen people tap.',
-  principles: [
-    { title: 'Ownership', text: 'If I build it, I see it through to production and stay with it after.' },
-    { title: 'Clarity', text: 'Plain code, decisions written down, and no surprises in review.' },
-    { title: 'Pragmatism', text: 'Ship the simplest thing that works, then improve it with real feedback.' },
-    { title: 'Curiosity', text: 'Comfortable picking up a new tool or stack when the problem calls for it.' },
+  lead: ['I build products end to end,', 'and keep them running.'],
+  intro: [
+    'I’m Suhail, a full stack developer in Kochi. At Deelo I build the marketplace: the Next.js website, the React Native Android app, the CRM and admin portals, and the TypeScript and GraphQL backend behind them.',
+    'Before that I worked on Orgface at Ecloto Designs, building REST APIs and real-time chat for web, Android and iOS. I do my best work owning a feature from the first data model to the release, and I’m looking for a team where I can keep doing that.',
+  ],
+  // The case for hiring: each point backed by work on this site.
+  strengths: [
+    {
+      title: 'The whole stack',
+      text: 'Next.js and React Native on the front, TypeScript services in the middle, and the AWS or DigitalOcean setup they run on.',
+    },
+    {
+      title: 'Shipped to real users',
+      text: 'Took Deelo’s Android app through its Google Play release and keep a live marketplace running for customers and providers.',
+    },
+    {
+      title: 'Backend depth',
+      text: 'Migrated a legacy Node.js backend to TypeScript, GraphQL and MongoDB, data models and existing records included.',
+    },
+    {
+      title: 'A good teammate',
+      text: 'Review code, mentor junior developers, and plan sprints and architecture with the CTO.',
+    },
   ],
   focus: [
     { label: 'Web', value: 'Customer sites, CRM, and admin portals', href: '/work/deelo' },
@@ -69,7 +85,7 @@ export const contactCta = {
  */
 export const hero = {
   headline: [['ideas,'], ['shipped.']],
-  label: 'Suhail Subair, full stack developer',
+  label: 'Suhail Subair, full stack developer in Kochi, India',
   // The outlined band that drifts behind the portrait.
   ghost: ['Full stack', 'Web', 'Mobile', 'Backend', 'Cloud'],
   status: 'Open to roles',
