@@ -55,6 +55,7 @@ export function usePageSeo(options: PageSeoOptions) {
     ogImage: image,
     ogImageWidth: 1200,
     ogImageHeight: 630,
+    ogImageType: 'image/jpeg',
     ogImageAlt: site.ogImageAlt,
     twitterCard: 'summary_large_image',
     twitterTitle: options.title,

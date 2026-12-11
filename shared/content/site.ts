@@ -13,7 +13,7 @@ export const site = {
     'Suhail Subair is a full stack developer in Kochi, India, building with TypeScript, Next.js, React Native and GraphQL. Open to startup and product roles.',
   locale: 'en_IN',
   themeColor: '#040807',
-  ogImage: '/og.png',
+  ogImage: '/og.jpg',
   ogImageAlt: 'Suhail Subair — Full Stack Developer, Kochi, India',
   keywords: [
     'Suhail Subair',
