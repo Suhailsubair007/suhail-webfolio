@@ -1,12 +1,12 @@
 <script setup lang="ts">
-import { caseStudies, findCaseStudy, postsFor, profile, selectedWork, site } from '#shared/content'
+import { caseStories, caseStudies, findCaseStudy, postsFor, profile, selectedWork, site } from '#shared/content'
 
 const route = useRoute()
 const slug = computed(() => String(route.params.slug))
 
 const study = computed(() => findCaseStudy(slug.value))
 
-if (!study.value) {
+if (!study.value || !caseStories[study.value.slug]) {
   throw createError({
     statusCode: 404,
     statusMessage: 'Case study not found',
@@ -18,6 +18,11 @@ const entry = study.value!
 const work = selectedWork.find(item => item.slug === entry.slug)
 const others = caseStudies.filter(item => item.slug !== entry.slug)
 const related = postsFor(entry.slug)
+const story = caseStories[entry.slug]!
+const otherLinks = others.map(other => ({
+  slug: other.slug,
+  name: selectedWork.find(item => item.slug === other.slug)?.name ?? other.title,
+}))
 
 const { public: { siteUrl } } = useRuntimeConfig()
 const path = `/work/${entry.slug}`
@@ -66,156 +71,12 @@ usePageSeo({
 </script>
 
 <template>
-  <article class="pt-[calc(var(--spacing-header)+2rem)]">
-    <div class="page">
-      <NuxtLink to="/#work" class="group inline-flex h-10 items-center gap-2 text-sm text-fg-muted transition-colors hover:text-fg">
-        <span aria-hidden="true" class="transition-transform duration-[400ms] ease-[var(--ease-out-expo)] group-hover:-translate-x-1">&#8592;</span>
-        All work
-      </NuxtLink>
-
-      <header class="mt-10 md:mt-16">
-        <p class="micro text-accent">
-          {{ work?.kind ?? entry.subtitle }} · {{ entry.period }}
-        </p>
-
-        <h1 class="case-title mt-6 font-display font-black text-fg">
-          {{ work?.name ?? entry.title }}
-        </h1>
-
-        <div class="mt-10 grid gap-8 border-t border-line pt-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
-          <p class="max-w-bio text-body text-fg">
-            {{ entry.summary }}
-          </p>
-          <div v-if="entry.links.length" class="flex flex-wrap gap-2">
-            <a
-              v-for="link in entry.links"
-              :key="link.href"
-              :href="link.href"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-secondary text-fg"
-            >{{ link.label }} <span aria-hidden="true">&#8599;</span><span class="sr-only">(opens in a new tab)</span></a>
-          </div>
-        </div>
-      </header>
-
-      <div
-        v-if="work"
-        class="relative mt-12 aspect-[4/3] overflow-hidden rounded-card border border-line md:aspect-[21/9]"
-      >
-        <WorkArtefact :slug="work.slug" :caption="work.context" :label="work.thesis" />
-      </div>
-
-      <dl class="mt-12 grid gap-8 border-y border-line py-8 sm:grid-cols-3">
-        <div>
-          <dt class="eyebrow text-fg">
-            Role
-          </dt>
-          <dd class="mt-3 text-fg">
-            {{ entry.subtitle }}
-          </dd>
-        </div>
-        <div>
-          <dt class="eyebrow text-fg">
-            {{ entry.location ? 'Where' : 'When' }}
-          </dt>
-          <dd class="mt-3 text-fg">
-            {{ entry.location ? `${entry.title} · ${entry.location}` : entry.period }}
-          </dd>
-        </div>
-        <div>
-          <dt class="eyebrow text-fg">
-            Stack
-          </dt>
-          <dd class="mt-3 font-mono text-meta leading-relaxed text-fg">
-            {{ entry.stack.join(' / ') }}
-          </dd>
-        </div>
-      </dl>
-
-      <section v-if="entry.overview.length" class="mt-section grid gap-8 md:grid-cols-12" aria-labelledby="overview-title">
-        <h2 id="overview-title" class="eyebrow text-fg md:col-span-3">
-          Overview
-        </h2>
-        <div class="max-w-[64ch] space-y-5 text-body text-fg-muted md:col-span-9">
-          <p v-for="para in entry.overview" :key="para">
-            {{ para }}
-          </p>
-        </div>
-      </section>
-
-      <section class="mt-section" aria-labelledby="scope-title">
-        <h2 id="scope-title" class="eyebrow text-fg">
-          {{ entry.kind === 'role' ? 'Key contributions' : 'Project scope' }}
-        </h2>
-        <ol class="mt-6 border-t border-line">
-          <li
-            v-for="(item, i) in entry.sections"
-            :key="item.title"
-            v-reveal="{ delay: Math.min(i, 5) * 50 }"
-            class="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4 gap-y-2 border-b border-line py-7 md:grid-cols-[5rem_minmax(0,1fr)_minmax(0,1.2fr)] md:py-9"
-          >
-            <span class="font-mono text-sm tabular text-fg-muted">{{ i + 1 }}</span>
-            <h3 class="font-display text-2xl font-extrabold uppercase tracking-[-0.01em] text-fg">
-              {{ item.title }}
-            </h3>
-            <p v-if="item.description" class="col-start-2 text-fg-muted md:col-start-auto">
-              {{ item.description }}
-            </p>
-          </li>
-        </ol>
-      </section>
-
-      <section v-if="related.length" class="mt-section" aria-labelledby="related-title">
-        <h2 id="related-title" class="eyebrow text-fg">
-          Related writing
-        </h2>
-        <ul class="mt-6 border-t border-line">
-          <li v-for="post in related" :key="post.slug">
-            <NuxtLink
-              :to="`/writing/${post.slug}`"
-              class="more-row group flex items-center justify-between gap-6 border-b border-line py-6"
-            >
-              <span>
-                <span class="block text-xl font-medium tracking-[-0.02em] text-fg">{{ post.title }}</span>
-                <span class="micro mt-2 block text-fg-muted">{{ post.minutes }} min read</span>
-              </span>
-              <span aria-hidden="true" class="arrow shrink-0 text-xl text-fg-muted">&#8594;</span>
-            </NuxtLink>
-          </li>
-        </ul>
-      </section>
-
-      <nav aria-label="More work" class="mt-section">
-        <p class="eyebrow text-fg">
-          More work
-        </p>
-        <ul class="mt-6 border-t border-line">
-          <li v-for="other in others" :key="other.slug">
-            <NuxtLink
-              :to="`/work/${other.slug}`"
-              class="more-row group flex items-center justify-between gap-6 border-b border-line py-6"
-            >
-              <span class="font-display text-2xl font-extrabold tracking-[-0.03em] text-fg">
-                {{ selectedWork.find(item => item.slug === other.slug)?.name ?? other.title }}
-              </span>
-              <span aria-hidden="true" class="arrow shrink-0 text-xl text-fg-muted">&#8594;</span>
-            </NuxtLink>
-          </li>
-        </ul>
-      </nav>
-    </div>
-  </article>
+  <CaseStoryLayout
+    :story="story"
+    :name="name"
+    :work="work"
+    :links="entry.links"
+    :related="related"
+    :others="otherLinks"
+  />
 </template>
-
-<style scoped>
-.case-title {
-  font-size: clamp(3.25rem, 11vw, 10rem);
-  line-height: 0.86;
-  letter-spacing: -0.055em;
-  /* Room for descenders and the last letter inside the chrome fill, which
-     only paints the element's own box; the margin gives the height back. */
-  padding: 0 0.12em 0.24em 0;
-  margin-bottom: -0.16em;
-}
-</style>

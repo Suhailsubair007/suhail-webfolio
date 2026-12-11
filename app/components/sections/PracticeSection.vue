@@ -9,7 +9,7 @@ import { about, achievements, education, specimen } from '#shared/content'
  */
 const disciplines = about.focus.map(item => ({
   ...item,
-  tools: specimen.filter(tool => tool.group === item.label),
+  tools: specimen.filter(tool => tool.group === item.label && !tool.toolkitOnly),
 }))
 
 // Titles are stored as "Name — Issuer"; the issuer gets its own tag.
