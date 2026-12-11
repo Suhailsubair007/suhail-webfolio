@@ -3,6 +3,10 @@ import type { NavItem } from '../types/portfolio'
 export const site = {
   title: 'Suhail Subair — Full Stack Developer',
   shortTitle: 'Suhail Subair',
+  // Joins a page name to the site name in a tab title: "Deelo · Suhail Subair".
+  titleSeparator: ' · ',
+  // The home tab cycles through these once after load, then rests on the last.
+  tabTags: ['Full Stack Developer', 'Web · Mobile · Cloud', 'Product Engineer'],
   description:
     'Suhail Subair is a full stack developer in Kochi, India. Explore his work on TypeScript APIs, Next.js websites, and React Native apps.',
   locale: 'en_IN',

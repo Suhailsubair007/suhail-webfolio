@@ -1,11 +1,14 @@
 <script setup lang="ts">
 import type { NuxtError } from '#app'
+import { site } from '#shared/content'
 
 const props = defineProps<{ error: NuxtError }>()
 
 const isNotFound = computed(() => props.error.statusCode === 404)
 
-useHead({ title: isNotFound.value ? 'Page not found' : 'Something went wrong' })
+useHead({
+  title: `${isNotFound.value ? 'Page not found' : 'Something went wrong'}${site.titleSeparator}${site.shortTitle}`,
+})
 </script>
 
 <template>

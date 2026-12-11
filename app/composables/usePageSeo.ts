@@ -1,7 +1,10 @@
 import { site } from '#shared/content/site'
 
 interface PageSeoOptions {
+  /** The full title, used where there is room: search results and link previews. */
   title: string
+  /** A short title for the browser tab; may change over time. Falls back to `title`. */
+  tabTitle?: MaybeRefOrGetter<string>
   description: string
   path: string
   ogType?: 'website' | 'profile' | 'article'
@@ -15,7 +18,7 @@ export function usePageSeo(options: PageSeoOptions) {
   const image = `${siteUrl}${site.ogImage}`
 
   useSeoMeta({
-    title: options.title,
+    title: () => toValue(options.tabTitle) ?? options.title,
     description: options.description,
     ogTitle: options.title,
     ogDescription: options.description,

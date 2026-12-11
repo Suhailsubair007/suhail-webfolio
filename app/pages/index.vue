@@ -49,6 +49,7 @@ useStackedSheets(root)
 
 usePageSeo({
   title: site.title,
+  tabTitle: useTabTag(site.shortTitle, site.tabTags),
   description: site.description,
   path: '/',
   ogType: 'profile',

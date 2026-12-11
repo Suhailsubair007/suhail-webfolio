@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { caseStudies, findCaseStudy, profile, selectedWork } from '#shared/content'
+import { caseStudies, findCaseStudy, profile, selectedWork, site } from '#shared/content'
 
 const route = useRoute()
 const slug = computed(() => String(route.params.slug))
@@ -21,6 +21,7 @@ const others = caseStudies.filter(item => item.slug !== entry.slug)
 
 usePageSeo({
   title: `${entry.title} — ${profile.name}`,
+  tabTitle: `${work?.name ?? entry.title}${site.titleSeparator}${site.shortTitle}`,
   description: entry.summary,
   path: `/work/${entry.slug}`,
   ogType: 'article',
