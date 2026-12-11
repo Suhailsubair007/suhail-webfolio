@@ -13,13 +13,14 @@ const year = new Date().getFullYear()
     :class="{ 'mt-section rounded-t-card': !isHome }"
   >
     <div class="page flex flex-col gap-5 border-t border-paper-ink/15 py-8 pb-[max(2rem,env(safe-area-inset-bottom))] md:flex-row md:items-center md:justify-between">
-      <p class="micro">
+      <p class="text-sm">
         © {{ year }} {{ profile.name }}
+        <span class="block text-paper-ink/65 md:inline md:before:mx-2 md:before:content-['·']">Built with Nuxt, set in Archivo and Instrument Sans.</span>
       </p>
 
       <ul class="flex flex-wrap gap-x-6 gap-y-2">
         <li>
-          <NuxtLink to="/writing" class="nav-underline micro relative inline-flex h-8 items-center">
+          <NuxtLink to="/writing" class="nav-underline relative inline-flex h-8 items-center text-sm">
             Writing
           </NuxtLink>
         </li>
@@ -28,14 +29,14 @@ const year = new Date().getFullYear()
             :href="social.href"
             :target="social.href.startsWith('http') ? '_blank' : undefined"
             :rel="social.href.startsWith('http') ? 'noopener noreferrer' : undefined"
-            class="nav-underline micro relative inline-flex h-8 items-center"
+            class="nav-underline relative inline-flex h-8 items-center text-sm"
           >
             {{ social.label }}<span v-if="social.href.startsWith('http')" class="sr-only"> (opens in a new tab)</span>
           </a>
         </li>
       </ul>
 
-      <p class="micro">
+      <p class="text-sm">
         <LocalTime :city="hero.city" :time-zone="hero.timeZone" :zone-label="hero.timeZoneLabel" />
       </p>
     </div>

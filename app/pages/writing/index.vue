@@ -42,16 +42,16 @@ usePageSeo({
 <template>
   <div class="pt-[calc(var(--spacing-header)+2rem)]">
     <div class="page">
-      <NuxtLink to="/" class="micro group inline-flex h-10 items-center gap-2 text-fg-muted transition-colors hover:text-fg">
+      <NuxtLink to="/" class="group inline-flex h-10 items-center gap-2 text-sm text-fg-muted transition-colors hover:text-fg">
         <span aria-hidden="true" class="transition-transform duration-[400ms] ease-[var(--ease-out-expo)] group-hover:-translate-x-1">&#8592;</span>
-        Back to the index
+        Home
       </NuxtLink>
 
       <header class="mt-10 md:mt-16">
         <p class="eyebrow text-accent">
           {{ posts.length }} notes
         </p>
-        <h1 class="page-title mt-6 font-display font-black lowercase text-chrome">
+        <h1 class="page-title mt-6 font-display font-black lowercase text-fg">
           writing
         </h1>
         <p class="mt-10 max-w-bio border-t border-line pt-8 text-body text-fg">
@@ -73,9 +73,9 @@ usePageSeo({
                 {{ post.title }}
               </h2>
               <span class="mt-3 block max-w-[64ch] text-fg-muted">{{ post.description }}</span>
-              <span class="micro mt-4 block text-accent">{{ post.tags.join(' · ') }}</span>
+              <span class="mt-4 block text-sm text-fg-muted">{{ post.tags.join(' · ') }}</span>
             </div>
-            <span aria-hidden="true" class="post-arrow hidden size-11 shrink-0 items-center justify-center justify-self-end rounded-pill border border-line text-lg text-fg md:inline-flex">&#8599;</span>
+            <span aria-hidden="true" class="arrow hidden justify-self-end text-xl text-fg-muted md:inline-block">&#8594;</span>
           </NuxtLink>
         </li>
       </ol>
@@ -90,17 +90,5 @@ usePageSeo({
   letter-spacing: -0.055em;
   padding: 0 0.12em 0.16em 0;
   margin-bottom: -0.1em;
-}
-
-.post-arrow {
-  transition:
-    transform 400ms var(--ease-out-expo),
-    border-color 250ms var(--ease-out-quint);
-}
-
-.post-row:hover .post-arrow,
-.post-row:focus-visible .post-arrow {
-  transform: rotate(45deg);
-  border-color: var(--color-acc-1);
 }
 </style>

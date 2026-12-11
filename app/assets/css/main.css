@@ -14,7 +14,7 @@
 @theme {
   /* ---------------------------------------------------------------- */
   /* "Monolith": green-tinted black field, off-white paper sheets,     */
-  /* a chrome headline gradient and one electric-green accent.         */
+  /* chrome reserved for two headlines, and one flat green accent.     */
   /* ---------------------------------------------------------------- */
   --color-ink-900: #040807; /* page */
   --color-ink-800: #07100d; /* raised panels */
@@ -41,15 +41,14 @@
   --color-accent-solid: var(--color-acc-2);
   --color-on-accent: var(--color-ink-900);
 
-  /* Two families: an ultra-heavy grotesk for display and Geist for text,
-     plus Geist Mono for numbers and labels. */
+  /* Archivo for display, Instrument Sans for text, Geist Mono for numbers. */
   --font-display: "Archivo", "Arial Black", ui-sans-serif, sans-serif;
-  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Fluid scale. Tailwind's static scale is dropped first. */
   --text-*: initial;
-  --text-micro: 0.6875rem; /* 11 */
+  --text-micro: 0.75rem; /* 12 */
   --text-meta: 0.75rem; /* 12 */
   --text-xs: clamp(0.8125rem, 0.795rem + 0.089vw, 0.875rem);
   --text-sm: clamp(0.875rem, 0.857rem + 0.089vw, 0.9375rem);
@@ -86,9 +85,9 @@
   --container-prose: 60ch;
   --container-bio: 46ch;
 
+  /* Two radii only: large surfaces and pills. */
   --radius-pill: 999px;
   --radius-card: 28px;
-  --radius-media: 14px;
 
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
@@ -96,9 +95,8 @@
 }
 
 :root {
-  /* The signature: headline chrome. */
+  /* The signature: headline chrome. Used on the hero and the project names only. */
   --chrome: linear-gradient(180deg, #f4f7f5 0%, #c9d4cf 45%, #8fa39a 100%);
-  --acc-glow: 0 0 0 1px rgb(107 255 184 / 0.55), 0 0 24px rgb(31 212 127 / 0.35);
 
   --duration-fast: 140ms;
   --duration-base: 240ms;
@@ -197,8 +195,7 @@
   color: transparent;
 }
 
-/* Section labels: micro type at semibold, led by a short accent dash
-   (replaces the old "//" prefix). Colour comes from a text class. */
+/* Section labels: micro type at semibold, led by a short accent dash. */
 @utility eyebrow {
   display: inline-flex;
   align-items: center;
@@ -206,7 +203,7 @@
   font-size: var(--text-micro);
   font-weight: 600;
   line-height: 1.45;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 
   &::before {
@@ -219,66 +216,56 @@
   }
 }
 
-/* Corner micro-copy: 11px, uppercase, widely tracked. */
+/* Metadata labels only (Company, Role, dates). Not for sentences or buttons. */
 @utility micro {
   font-size: var(--text-micro);
   font-weight: 500;
   line-height: 1.45;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
-/* Small pill with the gradient-green glow border. */
-@utility pill-glow {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  height: 2.5rem;
-  padding-inline: 1.25rem;
-  border-radius: var(--radius-pill);
-  background: var(--color-ink-800);
-  box-shadow: var(--acc-glow);
-  font-size: var(--text-micro);
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-fg);
-  transition:
-    transform 400ms var(--ease-out-expo),
-    box-shadow 400ms var(--ease-out-expo);
-
-  &:hover {
-    transform: translate3d(0, -2px, 0);
-    box-shadow:
-      0 0 0 1px rgb(107 255 184 / 0.8),
-      0 0 36px rgb(31 212 127 / 0.5);
-  }
-}
-
-/* Outline pill for secondary actions. */
-@utility pill-outline {
+/*
+ * Controls. Three kinds across the site:
+ *   btn-primary   — solid accent, one per screen
+ *   btn-secondary — hairline outline in the current text colour (dark or paper)
+ *   a plain underlined text link
+ * Sentence case, no glow, no lift.
+ */
+@utility btn-primary {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  height: 2.5rem;
-  padding-inline: 1.1rem;
-  border: 1px solid var(--color-line);
+  height: 2.75rem;
+  padding-inline: 1.25rem;
   border-radius: var(--radius-pill);
-  font-size: var(--text-micro);
-  font-weight: 500;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-fg);
+  background: var(--color-acc-1);
+  color: var(--color-ink-900);
+  font-size: var(--text-sm);
+  font-weight: 600;
   white-space: nowrap;
-  transition:
-    transform 400ms var(--ease-out-expo),
-    border-color 250ms var(--ease-out-quint),
-    box-shadow 400ms var(--ease-out-expo);
+  transition: background-color var(--duration-base) var(--ease-out-quint);
 
   &:hover {
-    transform: translate3d(0, -2px, 0);
-    border-color: rgb(107 255 184 / 0.6);
-    box-shadow: 0 0 18px rgb(31 212 127 / 0.25);
+    background: var(--color-acc-2);
+  }
+}
+
+@utility btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.75rem;
+  padding-inline: 1.25rem;
+  border: 1px solid color-mix(in srgb, currentColor 28%, transparent);
+  border-radius: var(--radius-pill);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  white-space: nowrap;
+  transition: border-color var(--duration-base) var(--ease-out-quint);
+
+  &:hover {
+    border-color: currentColor;
   }
 }
 
@@ -286,4 +273,42 @@
 @utility sheet {
   position: sticky;
   top: 0;
+}
+
+/* The one green dot on the site, and it means one thing: available. */
+.live-dot {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--color-acc-1);
+}
+
+.live-dot::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid var(--color-acc-1);
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .live-dot::after {
+    animation: live-ring 2.4s var(--ease-out-quint) infinite;
+  }
+}
+
+@keyframes live-ring {
+  0% {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
 }

@@ -60,7 +60,7 @@ const html = await loadBody()
 <template>
   <article class="pt-[calc(var(--spacing-header)+2rem)]">
     <div class="page">
-      <NuxtLink to="/writing" class="micro group inline-flex h-10 items-center gap-2 text-fg-muted transition-colors hover:text-fg">
+      <NuxtLink to="/writing" class="group inline-flex h-10 items-center gap-2 text-sm text-fg-muted transition-colors hover:text-fg">
         <span aria-hidden="true" class="transition-transform duration-[400ms] ease-[var(--ease-out-expo)] group-hover:-translate-x-1">&#8592;</span>
         All writing
       </NuxtLink>
@@ -96,11 +96,11 @@ const html = await loadBody()
           </template>
         </p>
         <div class="mt-6 flex flex-wrap gap-3">
-          <a :href="`mailto:${profile.email}`" class="pill-glow">
-            Email me <span aria-hidden="true">&#8599;</span>
+          <a :href="`mailto:${profile.email}`" class="btn-primary">
+            Email me
           </a>
-          <NuxtLink to="/#work" class="pill-outline">
-            See my work <span aria-hidden="true">&#8594;</span>
+          <NuxtLink to="/#work" class="group btn-secondary text-fg">
+            See my work <span aria-hidden="true" class="arrow">&#8594;</span>
           </NuxtLink>
         </div>
       </aside>
@@ -116,7 +116,7 @@ const html = await loadBody()
               class="more-row group flex items-center justify-between gap-6 border-b border-line py-6"
             >
               <span class="text-xl font-medium tracking-[-0.02em] text-fg">{{ other.title }}</span>
-              <span aria-hidden="true" class="more-arrow inline-flex size-11 shrink-0 items-center justify-center rounded-pill border border-line text-lg text-fg">&#8599;</span>
+              <span aria-hidden="true" class="arrow shrink-0 text-xl text-fg-muted">&#8594;</span>
             </NuxtLink>
           </li>
         </ul>
@@ -211,7 +211,7 @@ const html = await loadBody()
   overflow-x: auto;
   padding: 1.25rem 1.4rem;
   border: 1px solid var(--color-line);
-  border-radius: var(--radius-media);
+  border-radius: 1rem;
   background: var(--color-ink-800);
   font-family: var(--font-mono);
   font-size: 0.82rem;
@@ -223,17 +223,5 @@ const html = await loadBody()
   padding-left: 1.2em;
   border-left: 2px solid var(--color-acc-2);
   color: var(--color-fg);
-}
-
-.more-arrow {
-  transition:
-    transform 400ms var(--ease-out-expo),
-    border-color 250ms var(--ease-out-quint);
-}
-
-.more-row:hover .more-arrow,
-.more-row:focus-visible .more-arrow {
-  transform: rotate(45deg);
-  border-color: var(--color-acc-1);
 }
 </style>

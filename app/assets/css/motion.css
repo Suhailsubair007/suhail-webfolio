@@ -1,13 +1,11 @@
 /*
  * Motion.
  *
- * No animation library. Every effect below is a CSS transition or keyframe
- * touching only `opacity`, `transform` and `background-size`, so the work
- * stays on the compositor.
- *
- * Fewer effects than the previous pass, executed more precisely: a reveal on
- * entry, an underline that draws itself, and an arrow that steps forward.
- * Nothing loops, nothing floats, nothing glows.
+ * The shared CSS motion: a reveal on entry, the hero's first-frame rise and
+ * an arrow that nudges forward on hover. Scroll-linked effects (the hero
+ * parallax, the stacked sheets, the work names) are GSAP, and Lenis smooths
+ * the wheel; both live in their components and plugins. The only loop on the
+ * site is the availability dot in the hero.
  */
 
 /* ------------------------------------------------------------------ *
@@ -41,9 +39,7 @@
  * Hero entrance.
  *
  * Pure CSS, running from the first frame — nothing here waits for
- * hydration. The hero previously used the same JS reveal as the rest of the
- * page, which shipped the <h1> at opacity 0 and left it invisible until the
- * bundle had parsed and an IntersectionObserver had fired.
+ * hydration, so the <h1> is never held invisible behind the app bundle.
  *
  * It animates `transform` only, never `opacity`. An element at opacity 0 is
  * not considered painted, so fading the hero in would push Largest
@@ -67,76 +63,28 @@
 }
 
 /* ------------------------------------------------------------------ *
- * Arrow that steps forward on hover. Hover-capable pointers only, so a
- * tap never leaves it stuck mid-gesture.
+ * The one hover behaviour for arrows: a short step forward. → for links
+ * inside the site, ↗ for links that leave it. Hover-capable pointers only,
+ * so a tap never leaves it stuck mid-gesture.
  * ------------------------------------------------------------------ */
+.arrow {
+  display: inline-block;
+}
+
 @media (hover: hover) and (pointer: fine) {
   .arrow {
     transition: transform var(--duration-base) var(--ease-out-quint);
   }
 
   .group:hover .arrow,
-  a:hover .arrow {
+  a:hover .arrow,
+  button:hover .arrow {
     transform: translate3d(0.25rem, 0, 0);
   }
 }
 
-/* ------------------------------------------------------------------ *
- * Navigation links.
- *
- * The rule grows from the centre on hover and stays put while the section is
- * in view. Animating scaleX on a pseudo-element keeps the work on the
- * compositor; animating `width` or `border-bottom` would lay out every frame.
- * ------------------------------------------------------------------ */
-.nav-link::after {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  height: 1px;
-  background: var(--color-accent);
-  transform: scaleX(0);
-  transform-origin: center;
-  transition: transform var(--duration-base) var(--ease-out-quint);
-}
-
-.nav-link.is-active::after {
-  transform: scaleX(1);
-}
-
-@media (hover: hover) and (pointer: fine) {
-  .nav-link:hover::after,
-  .nav-link:focus-visible::after {
-    transform: scaleX(1);
-  }
-}
-
-/* ------------------------------------------------------------------ *
- * Theme cross-fade.
- *
- * Applied only while a theme switch is in flight — useTheme adds the class,
- * then removes it on a timer matching the duration below.
- *
- * It is deliberately not a standing rule. A permanent
- * `transition: color, background-color` on every element would also catch
- * every hover, focus and active state on the page, making the whole interface
- * feel as though it were lagging behind the pointer.
- *
- * `fill` and `stroke` are included so the inline icons cross-fade with
- * everything else instead of snapping a third of a second early.
- * ------------------------------------------------------------------ */
-.theme-transition,
-.theme-transition *,
-.theme-transition *::before,
-.theme-transition *::after {
-  transition:
-    background-color 320ms var(--ease-out-quint),
-    border-color 320ms var(--ease-out-quint),
-    color 320ms var(--ease-out-quint),
-    fill 320ms var(--ease-out-quint),
-    stroke 320ms var(--ease-out-quint),
-    outline-color 320ms var(--ease-out-quint) !important;
-  transition-delay: 0ms !important;
+.group:focus-visible .arrow {
+  transform: translate3d(0.25rem, 0, 0);
 }
 
 /* ------------------------------------------------------------------ *

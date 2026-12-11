@@ -20,7 +20,7 @@ useHead({
         Error {{ error.statusCode }}
       </p>
 
-      <h1 class="error-title mt-6 font-display font-black lowercase text-chrome">
+      <h1 class="error-title mt-6 font-display font-black lowercase text-fg">
         {{ isNotFound ? 'page not found' : 'something broke' }}
       </h1>
 
@@ -31,8 +31,8 @@ useHead({
       </p>
 
       <div class="mt-10">
-        <button type="button" class="pill-glow" @click="clearError({ redirect: '/' })">
-          Back to the index <span aria-hidden="true">&#8594;</span>
+        <button type="button" class="btn-primary" @click="clearError({ redirect: '/' })">
+          Back home <span aria-hidden="true" class="arrow">&#8594;</span>
         </button>
       </div>
     </main>

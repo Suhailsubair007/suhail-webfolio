@@ -12,8 +12,6 @@ export interface WorkItem {
   image?: string
   /** Kicker on the work card. */
   kind: 'Full-time' | 'Self-initiated'
-  /** Two stops for the card artwork. Colour comes from the content, not the chrome. */
-  palette: [string, string]
 }
 
 export const selectedWork: WorkItem[] = [
@@ -33,7 +31,6 @@ export const selectedWork: WorkItem[] = [
     stack: ['TypeScript', 'GraphQL', 'React Native', 'MongoDB', 'AWS'],
     url: 'https://deelo.in/',
     kind: 'Full-time',
-    palette: ['#1f6b55', '#04110d'],
   },
   {
     slug: 'ecloto',
@@ -51,6 +48,5 @@ export const selectedWork: WorkItem[] = [
     stack: ['TypeScript', 'Bun.js', 'WebSockets', 'React Native', 'DigitalOcean'],
     url: 'https://orgface.com/',
     kind: 'Full-time',
-    palette: ['#3f4d7a', '#080a14'],
   },
 ]

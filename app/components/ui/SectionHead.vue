@@ -1,20 +1,19 @@
 <script setup lang="ts">
 /**
- * A small running head for a section: a round mark, the section name set
- * small in display type with a one-line subtitle under it, an aside on the
- * right, and a hairline beneath. Replaces the old giant section titles.
- *
- * The mark defaults to the section's number in a ring; pass the `mark` slot
- * for something else (About uses the portrait). `aside` fills the right.
+ * The running head every home section opens with: an optional mark (About
+ * uses the portrait), the section name set small in display type with a
+ * one-line subtitle under it, an optional aside on the right, and a hairline
+ * beneath.
  */
 withDefaults(
   defineProps<{
     title: string
     subtitle: string
-    index?: string
     tone?: 'dark' | 'paper'
+    /** Id for the heading, so the section can be labelled by it. */
+    headingId?: string
   }>(),
-  { index: '', tone: 'dark' },
+  { tone: 'dark', headingId: undefined },
 )
 </script>
 
@@ -25,32 +24,23 @@ withDefaults(
     :class="tone === 'paper' ? 'border-paper-ink/15' : 'border-line'"
   >
     <div class="flex items-center gap-4">
-      <span class="relative shrink-0">
-        <slot name="mark">
-          <span
-            class="flex size-14 items-center justify-center rounded-full border font-mono text-sm tabular"
-            :class="tone === 'paper' ? 'border-paper-ink/20 text-paper-ink' : 'border-line text-fg'"
-          >{{ index }}</span>
-          <span
-            aria-hidden="true"
-            class="absolute top-0.5 right-0.5 size-2.5 rounded-full border-2 bg-acc-2"
-            :class="tone === 'paper' ? 'border-paper' : 'border-surface'"
-          />
-        </slot>
+      <span v-if="$slots.mark" class="relative shrink-0">
+        <slot name="mark" />
       </span>
       <div>
         <h2
+          :id="headingId"
           class="font-display text-2xl leading-none font-black tracking-[-0.03em] lowercase"
-          :class="tone === 'paper' ? 'text-paper-ink' : 'text-chrome'"
+          :class="tone === 'paper' ? 'text-paper-ink' : 'text-fg'"
         >
           {{ title }}
         </h2>
-        <p class="micro mt-2" :class="tone === 'paper' ? 'text-paper-ink/60' : 'text-fg-muted'">
+        <p class="mt-2 text-sm" :class="tone === 'paper' ? 'text-paper-ink/65' : 'text-fg-muted'">
           {{ subtitle }}
         </p>
       </div>
     </div>
-    <div class="micro" :class="tone === 'paper' ? 'text-paper-ink/60' : 'text-fg-muted'">
+    <div v-if="$slots.aside" class="text-sm" :class="tone === 'paper' ? 'text-paper-ink/65' : 'text-fg-muted'">
       <slot name="aside" />
     </div>
   </header>

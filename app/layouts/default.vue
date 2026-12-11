@@ -14,6 +14,5 @@
     </main>
 
     <SiteFooter />
-    <CustomCursor />
   </div>
 </template>

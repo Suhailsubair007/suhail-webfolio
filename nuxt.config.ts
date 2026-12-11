@@ -109,7 +109,7 @@ export default defineNuxtConfig({
   fonts: {
     families: [
       { name: 'Archivo', provider: 'google', weights: [800, 900], styles: ['normal'], preload: true },
-      { name: 'Geist', provider: 'google', weights: [400, 500, 600], styles: ['normal'], preload: true },
+      { name: 'Instrument Sans', provider: 'google', weights: [400, 500, 600], styles: ['normal'], preload: true },
       { name: 'Geist Mono', provider: 'google', weights: [400, 500], styles: ['normal'] },
     ],
     defaults: { subsets: ['latin'] },

@@ -64,26 +64,25 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
     <!-- Difference blending keeps the bar legible over dark field and paper sheets alike. -->
     <header
       class="site-header fixed inset-x-0 top-0 z-50 mix-blend-difference"
-      :class="{ 'is-home': isHome, 'is-hidden': hidden }"
+      :class="{ 'is-hidden': hidden }"
       @focusin="hidden = false"
     >
       <div class="page flex h-[var(--spacing-header)] items-center justify-between gap-6">
         <a
           :href="`${homePrefix}#top`"
-          class="micro flex items-center gap-2.5 text-white"
+          class="text-sm font-semibold tracking-[-0.01em] text-white"
           @click="onNavigate('#top')"
         >
-          <LogoMark class="size-4 shrink-0" />
           {{ profile.name }}
         </a>
 
-        <nav aria-label="Sections" class="hidden flex-1 md:block">
-          <ul class="ml-[12%] flex items-center justify-between">
+        <nav aria-label="Sections" class="hidden md:block">
+          <ul class="flex items-center gap-9">
             <li v-for="item in navigation" :key="item.href">
               <a
                 :href="`${homePrefix}${item.href}`"
                 :aria-current="isActive(item.href) ? 'true' : undefined"
-                class="nav-link micro relative inline-flex h-11 items-center text-white"
+                class="nav-link relative inline-flex h-11 items-center text-sm text-white"
                 :class="{ 'is-active': isActive(item.href) }"
                 @click="onNavigate(item.href)"
               >
@@ -96,7 +95,7 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
         <button
           ref="menuButton"
           type="button"
-          class="micro inline-flex h-9 items-center rounded-pill border border-white/40 px-4 text-white md:hidden"
+          class="inline-flex h-10 items-center rounded-pill border border-white/40 px-4 text-sm text-white md:hidden"
           :aria-expanded="menuOpen"
           aria-controls="mobile-nav"
           @click="menuOpen = !menuOpen"
@@ -119,7 +118,7 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
               :href="`${homePrefix}${item.href}`"
               :aria-current="isActive(item.href) ? 'true' : undefined"
               class="flex min-h-20 items-center justify-between font-display text-5xl font-black lowercase tracking-[-0.04em]"
-              :class="isActive(item.href) ? 'text-chrome' : 'text-fg'"
+              :class="isActive(item.href) ? 'text-acc-1' : 'text-fg'"
               @click="onNavigate(item.href)"
             >
               {{ item.label }}
@@ -127,8 +126,8 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
             </a>
           </li>
         </ul>
-        <a :href="`mailto:${profile.email}`" class="pill-glow mt-10">
-          Say hello <span aria-hidden="true">&#8599;</span>
+        <a :href="`mailto:${profile.email}`" class="btn-primary mt-10">
+          Email me
         </a>
       </nav>
     </Transition>
@@ -165,7 +164,7 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
   opacity: 1;
 }
 
-/* Sliding underline: grows from the left on hover, stays while the section is in view. */
+/* Underline: grows from the left on hover, stays while the section is in view. */
 .nav-link::after {
   content: "";
   position: absolute;
@@ -186,19 +185,6 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
   .nav-link:hover::after,
   .nav-link:focus-visible::after {
     transform: scaleX(1);
-  }
-}
-
-/* On the home page the bar fades in last, after the hero has landed. */
-@media (prefers-reduced-motion: no-preference) {
-  .is-home > div {
-    animation: nav-in 700ms var(--ease-out-expo) 1.3s both;
-  }
-}
-
-@keyframes nav-in {
-  from {
-    opacity: 0;
   }
 }
 

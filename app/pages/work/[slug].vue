@@ -16,7 +16,6 @@ if (!study.value) {
 
 const entry = study.value!
 const work = selectedWork.find(item => item.slug === entry.slug)
-const index = caseStudies.findIndex(item => item.slug === entry.slug)
 const others = caseStudies.filter(item => item.slug !== entry.slug)
 const related = postsFor(entry.slug)
 
@@ -69,20 +68,17 @@ usePageSeo({
 <template>
   <article class="pt-[calc(var(--spacing-header)+2rem)]">
     <div class="page">
-      <NuxtLink to="/#work" class="micro group inline-flex h-10 items-center gap-2 text-fg-muted transition-colors hover:text-fg">
+      <NuxtLink to="/#work" class="group inline-flex h-10 items-center gap-2 text-sm text-fg-muted transition-colors hover:text-fg">
         <span aria-hidden="true" class="transition-transform duration-[400ms] ease-[var(--ease-out-expo)] group-hover:-translate-x-1">&#8592;</span>
-        Back to the index
+        All work
       </NuxtLink>
 
       <header class="mt-10 md:mt-16">
-        <div class="flex items-end gap-4 md:gap-6">
-          <span aria-hidden="true" class="number font-display font-black tabular text-chrome">{{ String(index + 1).padStart(2, '0') }}</span>
-          <p class="micro pb-2 text-accent">
-            {{ work?.kind ?? entry.subtitle }} · {{ entry.period }}
-          </p>
-        </div>
+        <p class="micro text-accent">
+          {{ work?.kind ?? entry.subtitle }} · {{ entry.period }}
+        </p>
 
-        <h1 class="case-title mt-6 font-display font-black text-chrome">
+        <h1 class="case-title mt-6 font-display font-black text-fg">
           {{ work?.name ?? entry.title }}
         </h1>
 
@@ -97,7 +93,7 @@ usePageSeo({
               :href="link.href"
               target="_blank"
               rel="noopener noreferrer"
-              class="pill-outline"
+              class="btn-secondary text-fg"
             >{{ link.label }} <span aria-hidden="true">&#8599;</span><span class="sr-only">(opens in a new tab)</span></a>
           </div>
         </div>
@@ -107,7 +103,7 @@ usePageSeo({
         v-if="work"
         class="relative mt-12 aspect-[4/3] overflow-hidden rounded-card border border-line md:aspect-[21/9]"
       >
-        <ProjectArt :name="work.name" :palette="work.palette" :caption="work.context" />
+        <WorkArtefact :slug="work.slug" :caption="work.context" :label="work.thesis" />
       </div>
 
       <dl class="mt-12 grid gap-8 border-y border-line py-8 sm:grid-cols-3">
@@ -159,7 +155,7 @@ usePageSeo({
             v-reveal="{ delay: Math.min(i, 5) * 50 }"
             class="grid grid-cols-[2.5rem_minmax(0,1fr)] gap-x-4 gap-y-2 border-b border-line py-7 md:grid-cols-[5rem_minmax(0,1fr)_minmax(0,1.2fr)] md:py-9"
           >
-            <span class="font-mono text-sm tabular text-fg-muted">{{ String(i + 1).padStart(2, '0') }}</span>
+            <span class="font-mono text-sm tabular text-fg-muted">{{ i + 1 }}</span>
             <h3 class="font-display text-2xl font-extrabold uppercase tracking-[-0.01em] text-fg">
               {{ item.title }}
             </h3>
@@ -184,7 +180,7 @@ usePageSeo({
                 <span class="block text-xl font-medium tracking-[-0.02em] text-fg">{{ post.title }}</span>
                 <span class="micro mt-2 block text-fg-muted">{{ post.minutes }} min read</span>
               </span>
-              <span aria-hidden="true" class="more-arrow inline-flex size-11 shrink-0 items-center justify-center rounded-pill border border-line text-lg text-fg">&#8599;</span>
+              <span aria-hidden="true" class="arrow shrink-0 text-xl text-fg-muted">&#8594;</span>
             </NuxtLink>
           </li>
         </ul>
@@ -203,7 +199,7 @@ usePageSeo({
               <span class="font-display text-2xl font-extrabold tracking-[-0.03em] text-fg">
                 {{ selectedWork.find(item => item.slug === other.slug)?.name ?? other.title }}
               </span>
-              <span aria-hidden="true" class="more-arrow inline-flex size-11 shrink-0 items-center justify-center rounded-pill border border-line text-lg text-fg">&#8599;</span>
+              <span aria-hidden="true" class="arrow shrink-0 text-xl text-fg-muted">&#8594;</span>
             </NuxtLink>
           </li>
         </ul>
@@ -213,12 +209,6 @@ usePageSeo({
 </template>
 
 <style scoped>
-.number {
-  font-size: var(--text-number);
-  line-height: 0.8;
-  letter-spacing: -0.05em;
-}
-
 .case-title {
   font-size: clamp(3.25rem, 11vw, 10rem);
   line-height: 0.86;
@@ -227,17 +217,5 @@ usePageSeo({
      only paints the element's own box; the margin gives the height back. */
   padding: 0 0.12em 0.24em 0;
   margin-bottom: -0.16em;
-}
-
-.more-arrow {
-  transition:
-    transform 400ms var(--ease-out-expo),
-    border-color 250ms var(--ease-out-quint);
-}
-
-.more-row:hover .more-arrow,
-.more-row:focus-visible .more-arrow {
-  transform: rotate(45deg);
-  border-color: var(--color-acc-1);
 }
 </style>

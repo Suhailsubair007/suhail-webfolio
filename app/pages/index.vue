@@ -88,7 +88,7 @@ useStackedSheets(root)
 
 usePageSeo({
   title: site.title,
-  tabTitle: useTabTag(site.shortTitle, site.tabTags),
+  tabTitle: `${site.shortTitle}${site.titleSeparator}${site.tabTag}`,
   description: site.description,
   path: '/',
   ogType: 'profile',
@@ -99,10 +99,10 @@ usePageSeo({
 <template>
   <div ref="root">
     <HeroSection />
-    <SpecimenRibbon />
     <AboutSection />
     <PracticeSection />
     <WorkSection />
+    <ToolkitSection />
     <ContactSection />
   </div>
 </template>

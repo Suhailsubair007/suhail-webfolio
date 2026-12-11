@@ -40,41 +40,47 @@ export const socials: SocialLink[] = [
 ]
 
 export const about = {
-  // Set large: the first part in white, the second in chrome.
+  // Set large, in two parts.
   lead: ['I build products end to end,', 'and keep them running.'],
   intro: [
     'I’m Suhail, a full stack developer in Kochi. At Deelo I build the marketplace: the Next.js website, the React Native Android app, the CRM and admin portals, and the TypeScript and GraphQL backend behind them.',
     'Before that I worked on Orgface at Ecloto Designs, building REST APIs and real-time chat for web, Android and iOS. I do my best work owning a feature from the first data model to the release, and I’m looking for a team where I can keep doing that.',
   ],
-  // The case for hiring: each point backed by work on this site.
+  // The case for hiring: each point links to the work that proves it.
   strengths: [
     {
       title: 'The whole stack',
       text: 'Next.js and React Native on the front, TypeScript services in the middle, and the AWS or DigitalOcean setup they run on.',
+      proof: { label: 'The Deelo case study', href: '/work/deelo' },
     },
     {
       title: 'Shipped to real users',
       text: 'Took Deelo’s Android app through its Google Play release and keep a live marketplace running for customers and providers.',
+      proof: { label: 'How the Play Store release went', href: '/writing/expo-eas-google-play-release' },
     },
     {
       title: 'Backend depth',
       text: 'Migrated a legacy Node.js backend to TypeScript, GraphQL and MongoDB, data models and existing records included.',
+      proof: { label: 'Notes on the migration', href: '/writing/node-to-typescript-graphql-migration' },
     },
     {
       title: 'A good teammate',
       text: 'Review code, mentor junior developers, and plan sprints and architecture with the CTO.',
+      proof: { label: 'What I own at Deelo', href: '/work/deelo' },
     },
   ],
+  // Each discipline names where it was done, rather than every card
+  // pretending to open a page of its own.
   focus: [
-    { label: 'Web', value: 'Customer sites, CRM, and admin portals', href: '/work/deelo' },
-    { label: 'Backend', value: 'API design, data modeling, and service migrations', href: '/work/ecloto' },
-    { label: 'Mobile', value: 'React Native, Expo, and Android releases', href: '/work/deelo' },
-    { label: 'Infrastructure', value: 'AWS and DigitalOcean deployments', href: '/work/ecloto' },
+    { label: 'Web', value: 'Customer sites, CRM, and admin portals', where: 'Deelo', href: '/work/deelo' },
+    { label: 'Backend', value: 'API design, data modeling, and service migrations', where: 'Orgface', href: '/work/ecloto' },
+    { label: 'Mobile', value: 'React Native, Expo, and Android releases', where: 'Deelo', href: '/work/deelo' },
+    { label: 'Infrastructure', value: 'AWS and DigitalOcean deployments', where: 'Orgface', href: '/work/ecloto' },
   ],
 } as const
 
 export const contactCta = {
-  headline: ['let’s build', 'something'],
+  headline: ['need a full', 'stack dev?'],
   heading: 'Open to full stack and mobile roles',
   body: 'I’m interested in teams where I can build features across the stack and help take them from design through release.',
 } as const
@@ -84,17 +90,10 @@ export const contactCta = {
  * array per line on wide screens (each word gets its own line on phones).
  */
 export const hero = {
-  headline: [['ideas,'], ['shipped.']],
+  headline: [['whole'], ['stack.']],
   label: 'Suhail Subair, full stack developer in Kochi, India',
-  // The outlined band that drifts behind the portrait.
-  ghost: ['Full stack', 'Web', 'Mobile', 'Backend', 'Cloud'],
   status: 'Open to roles',
-  bio: [
-    'Full stack developer',
-    'building web, mobile',
-    'and the systems behind',
-    'them, from Kochi.',
-  ],
+  bio: 'I build the web app, the Android app and the backend behind them. Currently the whole marketplace at Deelo, from Kochi.',
   subject: '/img/subject-751.webp',
   city: 'Kochi',
   timeZone: 'Asia/Kolkata',

@@ -31,26 +31,20 @@ useGsap(section, () => {
 </script>
 
 <template>
-  <section id="work" ref="section" data-sheet data-snap class="sheet">
+  <section id="work" ref="section" data-sheet class="sheet">
     <div data-sheet-inner class="overflow-clip rounded-t-card bg-surface pt-[clamp(4rem,12vh,8rem)] pb-section">
       <div class="page">
-        <SectionHead title="work" subtitle="Selected work" index="04">
-          <template #aside>
-            {{ String(projects.length).padStart(2, '0') }} projects
-          </template>
-        </SectionHead>
+        <SectionHead title="work" subtitle="Selected work" />
 
         <ol class="work-list border-b border-line">
           <li
-            v-for="(item, i) in projects"
+            v-for="item in projects"
             :key="item.slug"
-            class="work-row relative border-t border-line first:border-t-0"
-            data-cursor="view"
+            class="work-row group relative border-t border-line first:border-t-0"
           >
-            <div class="flex items-baseline justify-between gap-6 pt-6">
-              <span class="micro tabular text-fg-muted">{{ String(i + 1).padStart(2, '0') }} / {{ String(projects.length).padStart(2, '0') }}</span>
-              <span class="micro text-accent">{{ item.kind }} · {{ item.period }}</span>
-            </div>
+            <p class="micro pt-6 text-accent">
+              {{ item.kind }} · {{ item.period }}
+            </p>
 
             <h3 class="mt-6 md:mt-8">
               <!-- Stretched link: the whole chapter opens the case study. -->
@@ -61,7 +55,7 @@ useGsap(section, () => {
                 <span class="name-mask block overflow-hidden">
                   <span class="name-inner block font-display font-black text-chrome">{{ item.name }}</span>
                 </span>
-                <span aria-hidden="true" class="row-arrow mb-[1.2vw] hidden size-16 shrink-0 items-center justify-center rounded-pill border border-line text-2xl text-fg md:inline-flex">&#8599;</span>
+                <span aria-hidden="true" class="arrow mb-[1.4vw] hidden shrink-0 text-3xl text-fg-muted md:inline-block">&#8594;</span>
                 <span class="sr-only">, case study</span>
               </NuxtLink>
             </h3>
@@ -116,7 +110,7 @@ useGsap(section, () => {
                   :href="item.url"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="live-link micro relative z-10 mt-8 inline-flex items-center gap-2 text-fg"
+                  class="live-link relative z-10 mt-8 inline-flex items-center gap-2 text-sm font-medium text-fg"
                 >Visit {{ item.url.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '') }} <span aria-hidden="true">&#8599;</span><span class="sr-only">(opens in a new tab)</span></a>
               </div>
             </div>
@@ -145,18 +139,6 @@ useGsap(section, () => {
   transition: transform 700ms var(--ease-out-expo);
 }
 
-.row-arrow {
-  transition:
-    transform 600ms var(--ease-out-expo),
-    background-color 300ms var(--ease-out-quint),
-    border-color 300ms var(--ease-out-quint),
-    color 300ms var(--ease-out-quint);
-}
-
-.work-row {
-  transition: opacity 500ms var(--ease-out-quint);
-}
-
 .live-link {
   background-image: linear-gradient(currentColor, currentColor);
   background-repeat: no-repeat;
@@ -177,20 +159,8 @@ useGsap(section, () => {
 }
 
 @media (hover: hover) and (pointer: fine) {
-  /* Hovering one chapter quiets the others. */
-  .work-list:hover .work-row:not(:hover) {
-    opacity: 0.32;
-  }
-
   .work-row:hover .name-inner {
     transform: translate3d(0.06em, 0, 0);
-  }
-
-  .work-row:hover .row-arrow {
-    transform: rotate(45deg);
-    background-color: var(--color-acc-1);
-    border-color: var(--color-acc-1);
-    color: var(--color-ink-900);
   }
 }
 </style>

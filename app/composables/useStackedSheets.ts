@@ -4,7 +4,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 /**
  * Stacked sheets: every [data-sheet] section is sticky, pinned by its bottom
  * edge, so the section after it slides up and over it. As the next sheet
- * arrives, the covered one recedes (scale .94, half brightness).
+ * arrives, the covered one recedes a little (scale .97, 70% brightness).
  *
  * A sheet taller than the viewport cannot simply stick at top: 0 — the rest
  * of its content would never scroll into view — so its top is set to
@@ -46,8 +46,8 @@ export function useStackedSheets(root: Readonly<Ref<HTMLElement | null>>) {
         if (!next || !inner) continue
         // Explicit start: from `filter: none` GSAP would begin at brightness 0.
         gsap.fromTo(inner, { scale: 1, filter: 'brightness(1)' }, {
-          scale: 0.94,
-          filter: 'brightness(0.5)',
+          scale: 0.97,
+          filter: 'brightness(0.7)',
           ease: 'none',
           scrollTrigger: {
             trigger: next,

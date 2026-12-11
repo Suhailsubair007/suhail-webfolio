@@ -4,19 +4,22 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { hero, profile } from '#shared/content'
 
 /*
- * The depth sandwich, back to front:
- *   1. field   — green-black ground, a soft glow and grain
- *   2. ghost   — an outlined band of disciplines, drifting behind the subject
- *   3. title   — the chrome headline
- *   4. subject — the transparent cut-out, standing in front of the headline
- *   5. corners — micro-copy and the call to action
+ * Back to front:
+ *   1. field   — green-black ground with a faint glow and grain
+ *   2. title   — the chrome headline
+ *   3. subject — the transparent cut-out, standing in front of the headline
+ *   4. corners — the status, a short bio and the call to action
+ *
+ * Two pieces of motion only: the words rise out of their masks, and the
+ * portrait settles in. The headline drifts a little slower than the page as
+ * the hero leaves.
  */
 
-// Every letter gets a global index so the rise staggers across the whole headline.
+// Each word gets an index so the rise staggers word by word.
 const lines = (() => {
   let index = 0
   return hero.headline.map(words =>
-    words.map(word => [...word].map(char => ({ char, index: index++ }))),
+    words.map(word => ({ index: index++, letters: [...word] })),
   )
 })()
 
@@ -38,109 +41,56 @@ useHead({
 })
 
 const section = useTemplateRef<HTMLElement>('section')
-usePauseOffscreen(section)
 const title = useTemplateRef<HTMLElement>('title')
-const subjectScroll = useTemplateRef<HTMLElement>('subjectScroll')
-const subjectCursor = useTemplateRef<HTMLElement>('subjectCursor')
 
 let ctx: gsap.Context | undefined
-let removePointer: (() => void) | undefined
 
 onMounted(() => {
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
-  if (!section.value || !title.value || !subjectScroll.value || !subjectCursor.value) return
+  if (!section.value || !title.value) return
 
   gsap.registerPlugin(ScrollTrigger)
 
   ctx = gsap.context(() => {
-    const scrub = {
-      trigger: section.value,
-      start: 'top top',
-      end: 'bottom top',
-      scrub: true,
-    }
-
-    // The headline travels at 0.6× page speed as the hero leaves.
+    // The headline travels at 0.7× page speed as the hero leaves.
     gsap.to(title.value, {
-      y: () => (section.value?.offsetHeight ?? 0) * 0.4,
+      y: () => (section.value?.offsetHeight ?? 0) * 0.3,
       ease: 'none',
-      scrollTrigger: { ...scrub, invalidateOnRefresh: true },
-    })
-
-    // The subject grows and softens as it goes.
-    gsap.to(subjectScroll.value, {
-      scale: 1.08,
-      filter: 'blur(6px)',
-      ease: 'none',
-      scrollTrigger: scrub,
+      scrollTrigger: {
+        trigger: section.value,
+        start: 'top top',
+        end: 'bottom top',
+        scrub: true,
+        invalidateOnRefresh: true,
+      },
     })
   }, section.value)
-
-  // Cursor parallax: ±6° of turn and ±12px of travel, eased toward the pointer.
-  if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-    const el = subjectCursor.value
-    gsap.set(el, { transformPerspective: 1200 })
-    const to = {
-      x: gsap.quickTo(el, 'x', { duration: 0.9, ease: 'power3.out' }),
-      y: gsap.quickTo(el, 'y', { duration: 0.9, ease: 'power3.out' }),
-      rotationY: gsap.quickTo(el, 'rotationY', { duration: 0.9, ease: 'power3.out' }),
-      rotationX: gsap.quickTo(el, 'rotationX', { duration: 0.9, ease: 'power3.out' }),
-    }
-
-    const onPointer = (event: PointerEvent) => {
-      const nx = (event.clientX / window.innerWidth) * 2 - 1
-      const ny = (event.clientY / window.innerHeight) * 2 - 1
-      to.x(nx * 12)
-      to.y(ny * 12)
-      to.rotationY(nx * 6)
-      to.rotationX(-ny * 6)
-    }
-
-    window.addEventListener('pointermove', onPointer, { passive: true })
-    removePointer = () => window.removeEventListener('pointermove', onPointer)
-  }
 })
 
-onUnmounted(() => {
-  ctx?.revert()
-  removePointer?.()
-})
+onUnmounted(() => ctx?.revert())
 </script>
 
 <template>
   <section
     id="top"
     ref="section"
-    data-snap
     class="hero relative isolate overflow-hidden bg-surface md:h-svh md:min-h-[44rem]"
   >
     <!-- 1. Field -->
     <div aria-hidden="true" class="hero-field absolute inset-0 -z-20" />
 
-    <!-- 2. Ghost word -->
-    <div aria-hidden="true" class="hero-ghost pointer-events-none absolute inset-x-0 bottom-0 -z-10 hidden select-none overflow-hidden md:block">
-      <!-- Two identical runs, so the loop at -50% is seamless. -->
-      <div class="ghost-track flex w-max">
-        <p v-for="run in 2" :key="run" class="flex shrink-0 items-center font-display font-black uppercase">
-          <template v-for="word in hero.ghost" :key="word">
-            <span class="ghost-word">{{ word }}</span>
-            <span class="ghost-star">&#10022;</span>
-          </template>
-        </p>
-      </div>
-    </div>
-
     <div class="page relative flex h-full flex-col pt-[calc(var(--spacing-header)+1.5rem)] md:pt-[calc(var(--spacing-header)+2.5rem)]">
-      <!-- Top-right note -->
+      <!-- Status -->
       <a
         href="#contact"
-        class="eyebrow group order-last text-fg mt-6 self-start md:order-none md:mt-0 md:self-end"
+        class="group order-last mt-6 inline-flex items-center gap-2.5 self-start text-sm font-medium text-fg md:order-none md:mt-0 md:self-end"
       >
-        <TypeIn :text="hero.status" :delay="700" />
-        <span aria-hidden="true" class="arrow-diag -ml-1 inline-block text-accent">&#8599;</span>
+        <span aria-hidden="true" class="live-dot" />
+        {{ hero.status }}
+        <span aria-hidden="true" class="arrow text-fg-muted">&#8594;</span>
       </a>
 
-      <!-- 3. Title -->
+      <!-- 2. Title -->
       <!-- The page's one heading. The poster letters are decoration; the
            heading's text is who this is, which is what screen readers announce
            and what search engines read as the page's main topic. -->
@@ -155,61 +105,46 @@ onUnmounted(() => {
           aria-hidden="true"
           class="hero-line"
         >
-          <span v-for="(letters, w) in words" :key="w" class="hero-word">
-            <span
-              v-for="letter in letters"
-              :key="letter.index"
-              class="hero-letter"
-              :class="letter.char === '.' ? 'hero-stop' : 'text-chrome'"
-              :style="{ '--i': letter.index }"
-            >{{ letter.char }}</span>
+          <span v-for="word in words" :key="word.index" class="hero-word">
+            <span class="hero-word-inner" :style="{ '--w': word.index }">
+              <span
+                v-for="(char, c) in word.letters"
+                :key="c"
+                :class="char === '.' ? 'hero-stop' : 'text-chrome'"
+              >{{ char }}</span>
+            </span>
           </span>
         </span>
       </h1>
 
-      <!-- 4. Subject -->
+      <!-- 3. Subject -->
       <div class="hero-subject pointer-events-none relative z-20 mx-auto mt-4 w-fit md:absolute md:inset-x-0 md:bottom-0 md:mt-0">
-        <div ref="subjectScroll" class="origin-bottom">
-          <div ref="subjectCursor">
-            <!-- AVIF first (half the bytes), WebP for the rest. Preloaded in
-                 useHead above, so it starts before the scripts. -->
-            <picture>
-              <source type="image/avif" :srcset="subjectSet('avif')" :sizes="SUBJECT_SIZES">
-              <source type="image/webp" :srcset="subjectSet('webp')" :sizes="SUBJECT_SIZES">
-              <img
-                src="/img/subject-751.webp"
-                :alt="`Portrait of ${profile.name}`"
-                width="751"
-                height="1100"
-                fetchpriority="high"
-                decoding="async"
-                class="subject-img h-[min(58svh,30rem)] w-auto md:h-[min(72svh,46rem)]"
-              >
-            </picture>
-          </div>
-        </div>
+        <!-- AVIF first (half the bytes), WebP for the rest. Preloaded in
+             useHead above, so it starts before the scripts. -->
+        <picture>
+          <source type="image/avif" :srcset="subjectSet('avif')" :sizes="SUBJECT_SIZES">
+          <source type="image/webp" :srcset="subjectSet('webp')" :sizes="SUBJECT_SIZES">
+          <img
+            src="/img/subject-751.webp"
+            :alt="`Portrait of ${profile.name}`"
+            width="751"
+            height="1100"
+            fetchpriority="high"
+            decoding="async"
+            class="subject-img h-[min(58svh,30rem)] w-auto md:h-[min(72svh,46rem)]"
+          >
+        </picture>
       </div>
 
-      <!-- 5. Corners -->
+      <!-- 4. Corners -->
       <div class="relative z-30 mt-2 flex flex-col gap-8 pb-10 md:absolute md:inset-x-[var(--spacing-gutter)] md:bottom-8 md:mt-0 md:flex-row md:items-end md:justify-between md:pb-0">
-        <p class="micro max-w-[32ch] text-fg">
-          <TypeIn
-            v-for="(line, i) in hero.bio"
-            :key="line"
-            :text="line"
-            :delay="800 + i * 220"
-            class="block"
-          />
+        <p class="max-w-[34ch] text-sm leading-relaxed text-fg">
+          {{ hero.bio }}
         </p>
 
-        <div class="flex flex-col items-start gap-4 md:items-end">
-          <p class="micro text-fg-muted">
-            <LocalTime :city="hero.city" :time-zone="hero.timeZone" :zone-label="hero.timeZoneLabel" />
-          </p>
-          <a :href="`mailto:${profile.email}`" class="pill-glow hero-cta">
-            Say hello <span aria-hidden="true">&#8599;</span>
-          </a>
-        </div>
+        <a :href="`mailto:${profile.email}`" class="btn-primary self-start md:self-auto">
+          Email me
+        </a>
       </div>
     </div>
   </section>
@@ -219,7 +154,7 @@ onUnmounted(() => {
 .hero-field {
   background:
     linear-gradient(to bottom, transparent 70%, var(--color-ink-900)),
-    radial-gradient(38% 46% at 50% 78%, rgb(31 212 127 / 0.16), transparent 70%),
+    radial-gradient(38% 46% at 50% 78%, rgb(31 212 127 / 0.06), transparent 70%),
     radial-gradient(70% 60% at 50% 0%, rgb(12 24 20 / 0.9), transparent 70%),
     var(--color-ink-900);
 }
@@ -231,29 +166,6 @@ onUnmounted(() => {
   inset: 0;
   opacity: 0.06;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-/* Outlined, not filled: the band reads as texture behind the portrait. */
-.hero-ghost {
-  font-size: 15vw;
-  line-height: 0.8;
-  letter-spacing: -0.04em;
-  white-space: nowrap;
-  transform: translateY(10%);
-  /* Dissolves before the section edge, so the crop never reads as a hard line. */
-  mask-image: linear-gradient(to bottom, #000 40%, transparent 88%);
-}
-
-.ghost-word {
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgb(230 236 233 / 0.24);
-}
-
-.ghost-star {
-  margin-inline: 0.28em;
-  font-size: 0.26em;
-  color: transparent;
-  -webkit-text-stroke: 1.5px rgb(31 212 127 / 0.55);
 }
 
 /* Headline. 19vw on phones, where each word takes its own line. */
@@ -280,7 +192,7 @@ onUnmounted(() => {
   margin-bottom: -0.14em;
 }
 
-.hero-letter {
+.hero-word-inner {
   display: inline-block;
 }
 
@@ -308,46 +220,20 @@ onUnmounted(() => {
   mask-image: linear-gradient(to bottom, #000 72%, transparent 100%);
 }
 
-.arrow-diag {
-  transition: transform 400ms var(--ease-out-expo);
-}
-
-.group:hover .arrow-diag {
-  transform: rotate(45deg);
-}
-
-/* Intro: letters rise out of their masks, the subject arrives, the CTA
-   glows on last. Pure CSS from the first frame. */
+/* Words rise out of their masks; the subject settles in. Pure CSS from the
+   first frame, transform only, so the headline is painted immediately. */
 @media (prefers-reduced-motion: no-preference) {
-  .hero-letter {
-    animation: letter-rise 1.1s var(--ease-out-expo) both;
-    animation-delay: calc(var(--i) * 35ms);
+  .hero-word-inner {
+    animation: word-rise 1s var(--ease-out-expo) both;
+    animation-delay: calc(var(--w) * 120ms);
   }
 
   .subject-img {
-    animation: subject-in 1.1s var(--ease-out-expo) 0.3s both;
-  }
-
-  .hero-cta {
-    animation: fade-in 700ms var(--ease-out-expo) 1.2s both;
-  }
-
-  .ghost-track {
-    animation: ghost-drift 60s linear infinite;
-  }
-
-  [data-offscreen] .ghost-track {
-    animation-play-state: paused;
+    animation: subject-in 1.1s var(--ease-out-expo) 0.2s both;
   }
 }
 
-@keyframes ghost-drift {
-  to {
-    transform: translate3d(-50%, 0, 0);
-  }
-}
-
-@keyframes letter-rise {
+@keyframes word-rise {
   from {
     transform: translate3d(0, 110%, 0);
   }
@@ -356,13 +242,7 @@ onUnmounted(() => {
 @keyframes subject-in {
   from {
     opacity: 0;
-    transform: scale(0.92);
-  }
-}
-
-@keyframes fade-in {
-  from {
-    opacity: 0;
+    transform: scale(0.96);
   }
 }
 </style>

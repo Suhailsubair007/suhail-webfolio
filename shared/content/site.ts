@@ -7,10 +7,8 @@ export const site = {
   shortTitle: 'Suhail Subair',
   // Joins a page name to the site name in a tab title: "Deelo · Suhail Subair".
   titleSeparator: ' · ',
-  // The home tab cycles through these once after load, then rests on the last.
-  // The last one is what a crawler that runs scripts reads as the title, so
-  // it carries the role people search for.
-  tabTags: ['Web · Mobile · Cloud', 'Product Engineer', 'Full Stack Developer'],
+  // The home tab's tag, after the name: the role people search for.
+  tabTag: 'Full Stack Developer',
   description:
     'Suhail Subair is a full stack developer in Kochi, India, building with TypeScript, Next.js, React Native and GraphQL. Open to startup and product roles.',
   locale: 'en_IN',
@@ -37,9 +35,10 @@ export const site = {
   lang: 'en-IN',
 } as const
 
+// In page order, so the bar reads top to bottom from left to right.
 export const navigation: NavItem[] = [
-  { label: 'Work', href: '#work' },
-  { label: 'Practice', href: '#practice' },
   { label: 'About', href: '#about' },
+  { label: 'Practice', href: '#practice' },
+  { label: 'Work', href: '#work' },
   { label: 'Contact', href: '#contact' },
 ]
