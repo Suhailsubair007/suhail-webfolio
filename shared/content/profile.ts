@@ -94,7 +94,7 @@ export const hero = {
   label: 'Suhail Subair, full stack developer in Kochi, India',
   status: 'Open to roles',
   bio: 'I build the web app, the Android app and the backend behind them. Currently the whole marketplace at Deelo, from Kochi.',
-  subject: '/img/subject-751.webp',
+  subject: '/img/hero-1008.webp',
   city: 'Kochi',
   timeZone: 'Asia/Kolkata',
   timeZoneLabel: 'IST',

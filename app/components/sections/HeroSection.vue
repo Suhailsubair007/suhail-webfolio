@@ -26,8 +26,8 @@ const lines = (() => {
 // The portrait is the largest thing on the first screen, so it is preloaded
 // at high priority; on a slow connection it would otherwise queue behind
 // the scripts. Two widths: small screens at 1× take the lighter one.
-const SUBJECT_SIZES = '(min-width: 48rem) 32rem, 21rem'
-const subjectSet = (ext: 'avif' | 'webp') => `/img/subject-480.${ext} 480w, /img/subject-751.${ext} 751w`
+const SUBJECT_SIZES = '(min-width: 48rem) 37rem, 21rem'
+const subjectSet = (ext: 'avif' | 'webp') => `/img/hero-480.${ext} 480w, /img/hero-720.${ext} 720w, /img/hero-1008.${ext} 1008w`
 
 useHead({
   link: [{
@@ -128,13 +128,13 @@ onUnmounted(() => ctx?.revert())
           <source type="image/avif" :srcset="subjectSet('avif')" :sizes="SUBJECT_SIZES">
           <source type="image/webp" :srcset="subjectSet('webp')" :sizes="SUBJECT_SIZES">
           <img
-            src="/img/subject-751.webp"
+            src="/img/hero-1008.webp"
             :alt="`Portrait of ${profile.name}`"
-            width="751"
-            height="1100"
+            width="1008"
+            height="1259"
             fetchpriority="high"
             decoding="async"
-            class="subject-img h-[min(58svh,30rem)] w-auto md:h-[min(72svh,46rem)]"
+            class="subject-img h-[min(58svh,26rem)] w-auto md:h-[min(72svh,46rem)]"
           >
         </picture>
       </div>
