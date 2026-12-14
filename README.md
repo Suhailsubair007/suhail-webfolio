@@ -1,120 +1,192 @@
-# suhail-webfolio
+<div align="center">
+  <img src="public/favicon.svg" alt="Suhail Subair logo" width="96" height="96" />
 
-Personal portfolio for Suhail Subair — a statically prerendered Nuxt 4 site.
+  <h1>Suhail Subair: Portfolio</h1>
 
-## Quick start
+  <p>Personal portfolio and writing for Suhail Subair, Full Stack Developer.<br />
+  A statically prerendered Nuxt 4 site, deployed on Vercel.</p>
+
+  <p>
+    <a href="https://www.suhailsubair.online"><strong>www.suhailsubair.online</strong></a>
+  </p>
+
+  <p>
+    <img alt="Nuxt 4" src="https://img.shields.io/badge/Nuxt-4-00DC82?logo=nuxt&logoColor=white" />
+    <img alt="Vue 3" src="https://img.shields.io/badge/Vue-3-4FC08D?logo=vuedotjs&logoColor=white" />
+    <img alt="TypeScript" src="https://img.shields.io/badge/TypeScript-strict-3178C6?logo=typescript&logoColor=white" />
+    <img alt="Tailwind CSS 4" src="https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white" />
+    <img alt="Deployed on Vercel" src="https://img.shields.io/badge/Vercel-static-000000?logo=vercel&logoColor=white" />
+  </p>
+</div>
+
+<p align="center">
+  <img src="public/og.jpg" alt="Preview of the portfolio home page" width="720" />
+</p>
+
+## Contents
+
+- [Features](#features)
+- [Tech stack](#tech-stack)
+- [Getting started](#getting-started)
+- [Scripts](#scripts)
+- [Project structure](#project-structure)
+- [Updating content](#updating-content)
+- [Design and motion](#design-and-motion)
+- [Deployment](#deployment)
+
+## Features
+
+- **Fully static.** Every route is prerendered at build time; there is no server at runtime.
+- **One content source.** All copy lives in typed TypeScript files under `shared/content/`.
+- **Case studies** at `/work/[slug]`, generated from the experience and project data.
+- **Writing** at `/writing`: Markdown posts compiled to HTML at build time, so no parser ships to the browser.
+- **Generated feeds:** `sitemap.xml`, `feed.xml` (RSS) and `llms.txt`, all prerendered.
+- **SEO:** canonical URLs, Open Graph and JSON-LD structured data on every page.
+- **Accessible motion:** scroll effects fall back to a static layout under `prefers-reduced-motion`.
+
+## Tech stack
+
+| Area | Tools |
+| --- | --- |
+| Framework | [Nuxt 4](https://nuxt.com), Vue 3, Vue Router |
+| Language | TypeScript (strict) |
+| Styling | Tailwind CSS 4 with design tokens in `@theme` |
+| Motion | GSAP + ScrollTrigger, Lenis smooth scroll |
+| Content | TypeScript data files, Markdown via `marked` |
+| Fonts | `@nuxt/fonts`: Archivo, Instrument Sans, Geist Mono |
+| Quality | ESLint (`@nuxt/eslint`), `vue-tsc` |
+| Hosting | Vercel (static output) |
+
+## Getting started
+
+**Requirements:** Node.js `^22.19`, `^24.11` or `>=26`.
 
 ```bash
-npm install       # runs `nuxt prepare` via postinstall
-npm run dev       # http://localhost:3000
+git clone https://github.com/Suhailsubair007/suhail-webfolio.git
+cd suhail-webfolio
+cp .env.example .env   # optional: set the canonical site URL
+npm install            # also runs `nuxt prepare`
+npm run dev            # http://localhost:3000
 ```
+
+### Environment variables
+
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `NUXT_PUBLIC_SITE_URL` | `https://www.suhailsubair.online` | Canonical origin for canonical links, `og:url`, JSON-LD, the sitemap and the feed. Set it per environment so preview deploys don't claim the production URL. |
 
 ## Scripts
 
-| Script | What it does |
+| Command | Description |
 | --- | --- |
-| `npm run dev` | Dev server with HMR |
-| `npm run generate` | Static prerender to `.output/public` |
-| `npm run preview` | Serve the built output |
-| `npm run lint` / `lint:fix` | ESLint (flat config, Nuxt-aware) |
-| `npm run typecheck` | `vue-tsc` over the whole project |
+| `npm run dev` | Start the dev server with hot reload |
+| `npm run generate` | Prerender the static site to `.output/public` |
+| `npm run preview` | Serve the built output locally |
+| `npm run build` | Nuxt production build (not used for deployment) |
+| `npm run lint` | Run ESLint |
+| `npm run lint:fix` | Run ESLint and fix what it can |
+| `npm run typecheck` | Type-check the whole project with `vue-tsc` |
 
-## Where things live
+## Project structure
 
+```text
+.
+├── app/
+│   ├── assets/css/        main.css (design tokens), motion.css (reveal and reduced motion)
+│   ├── components/
+│   │   ├── case/          Case-study layout
+│   │   ├── layout/        Site header and footer
+│   │   ├── sections/      One component per home-page section
+│   │   └── ui/            Small shared components
+│   ├── composables/       useGsap, useStackedSheets, useScrollSpy, usePageSeo
+│   ├── pages/             index, work/[slug], writing/index, writing/[slug]
+│   ├── plugins/           Reveal directive, Lenis smooth scroll
+│   └── utils/             JSON-LD schema and scroll helpers
+├── content/posts/         Blog posts as Markdown
+├── public/                Icons, images, résumé, OG image, robots.txt
+├── server/routes/         sitemap.xml, feed.xml, llms.txt
+├── shared/
+│   ├── content/           All site content: the single source of truth
+│   └── types/             Domain types (auto-imported)
+├── nuxt.config.ts         Rendering, prerender routes, fonts, Markdown plugin
+└── vercel.json            Build settings, security and cache headers
 ```
-nuxt.config.ts          Rendering, prerender routes, fonts, Tailwind
-shared/
-  types/portfolio.ts    Domain types (auto-imported)
-  content/*.ts          ALL portfolio content — the single source of truth
-server/routes/          sitemap.xml (prerendered to a static file)
-public/                 Résumé, portrait, OG image, favicons, robots.txt
-app/
-  assets/css/main.css   Design tokens (@theme) and base layer
-  assets/css/motion.css Reveal contract, hover, ambient, reduced-motion
-  components/ui/        Primitives: button, icon, eyebrow, heading, chip, card
-  components/layout/    Header (scroll spy), footer
-  components/sections/  One component per page section
-  composables/          useScrollSpy, usePageSeo
-  pages/                index.vue and work/[slug].vue
-  plugins/reveal.ts     The v-reveal directive
-```
 
-`shared/` is readable by both the Vue app and the Nitro server bundle, which is
-why content lives there rather than under `app/` — `server/routes/sitemap.xml.ts`
-cannot resolve the `~/` app alias.
+Content lives in `shared/` rather than `app/` because both the Vue app and the
+Nitro server routes import it, and server code cannot resolve the `~/` app alias.
 
 ## Updating content
 
-Everything rendered on the site comes from `shared/content/`. Edit the relevant
-file and the UI follows — no component changes needed.
+Everything on the site comes from `shared/content/`. Edit a file and the UI
+follows; no component changes are needed.
 
-- `profile.ts` — name, headline, tagline, about copy, metrics, contact CTA
-- `experience.ts` — roles, bullets, tech
-- `work.ts` — products built inside a role
-- `projects.ts` — independent products
-- `skills.ts`, `credentials.ts`, `site.ts`
+| File | Holds |
+| --- | --- |
+| `profile.ts` | Name, role, tagline, about copy, socials, contact |
+| `experience.ts` | Roles, highlights and tech |
+| `work.ts` | Products built within a role |
+| `case-stories.ts`, `case-study-detail.ts` | Case-study narrative and SEO copy |
+| `skills.ts` | Toolkit and top skills |
+| `credentials.ts` | Education and achievements |
+| `posts.ts` | Writing index (metadata for each post) |
+| `site.ts` | Site title, language and navigation |
 
-`shared/content/index.ts` derives the `/work/[slug]` case studies from
-`experience` and `projects`, so the pages, the nav links and the sitemap can
-never drift apart. Adding a role or project automatically adds its case study
-and its sitemap entry.
+`shared/content/index.ts` derives the case studies from the experience data, so
+the pages, nav links and sitemap always stay in sync.
 
-> Content accuracy is a hard requirement: every claim on the site must trace
-> back to the résumé. Do not add a metric, link or technology that isn't real.
+### Adding a post
 
-## Design system
+1. Write the post as `content/posts/<slug>.md`.
+2. Add an entry with the same `slug` to `shared/content/posts.ts`.
 
-Tokens are defined once in `app/assets/css/main.css` under `@theme`, which emits
-them as CSS custom properties *and* generates the matching Tailwind utilities.
-Components use the semantic layer (`bg-surface-card`, `text-fg-subtle`,
-`border-border`, `text-accent`) rather than raw palette values.
+The post then appears on `/writing` and in the sitemap, the RSS feed and `llms.txt`.
 
-Type is fully fluid via `clamp()`. The root font size stays at the browser
-default of 16px.
+> **Content rule:** every claim on the site must trace back to the résumé.
+> Don't add a metric, link or technology that isn't real.
 
-## Motion
+## Design and motion
 
-No animation library. Scroll reveal is one shared `IntersectionObserver` behind
-the `v-reveal` directive; everything else is CSS transitions and keyframes on
-`opacity` / `transform` / `stroke-dashoffset`.
+**Tokens.** Colours, type and spacing are defined once in
+`app/assets/css/main.css` under `@theme`. Tailwind 4 emits them as CSS custom
+properties and generates matching utilities, such as `bg-surface`, `text-fg`,
+`text-fg-muted`, `border-line` and `text-accent`. Type sizes are fluid via `clamp()`.
 
-Reduced motion is handled in three independent ways, so content can never be
-left invisible:
+**Motion.** Section reveals use one shared `IntersectionObserver`, bootstrapped
+inline in the HTML so content shows even before the app bundle loads. Scroll
+effects use GSAP ScrollTrigger, and Lenis smooths wheel scrolling on pointer
+devices only; touch screens keep native scrolling.
 
-1. The hidden state is gated behind `@media (scripting: enabled) and
-   (prefers-reduced-motion: no-preference)` — no JS or reduced motion means
-   never hidden.
-2. A 3s failsafe in the plugin reveals anything still hidden.
-3. A `prefers-reduced-motion: reduce` block forces `opacity: 1`.
+Content can never be left hidden:
+
+1. The hidden state only applies when scripting is enabled and the visitor
+   has not asked for reduced motion.
+2. A failsafe timer in the reveal plugin shows anything still hidden.
+3. A `prefers-reduced-motion: reduce` block forces everything visible, and
+   GSAP setup is skipped entirely.
 
 ## Deployment
 
-Static output. Vercel picks the settings up from `vercel.json`:
+The site deploys to Vercel as static files. Settings come from `vercel.json`:
 
 | Setting | Value |
 | --- | --- |
-| Root Directory | *(repository root)* |
 | Framework | `nuxtjs` |
-| Build Command | `npm run generate` |
-| Install Command | `npm ci` |
-| Output | `.output/public` (auto-detected) |
-| Node | 24.x |
-| Env | `NUXT_PUBLIC_SITE_URL` |
+| Install command | `npm ci` |
+| Build command | `npm run generate` |
+| Output directory | `.output/public` (auto-detected) |
+| Environment | `NUXT_PUBLIC_SITE_URL` |
 
-`nitro.preset` is deliberately **not** pinned — Vercel selects `vercel-static`
-on its own, and pinning a preset breaks the local `nuxt generate`.
+Notes:
 
-Security and cache headers live in `vercel.json`. Under a static preset there is
-no server, so Nuxt's `routeRules.headers` would never be applied.
+- `nitro.preset` is intentionally not set. Vercel picks `vercel-static` itself,
+  and pinning a preset breaks local `nuxt generate`.
+- Security and cache headers are set in `vercel.json`. With static output there
+  is no server, so Nuxt `routeRules.headers` would never apply.
+- `public/sw.js` is a self-unregistering service worker that clears a stale
+  registration left by an earlier site on this domain. It can be removed once
+  no visitors still hold that registration.
 
-### Note for the Vercel project
+## License
 
-This repository previously hosted a Next.js app at the root. If the existing
-Vercel project still has a Framework Preset of **Next.js** pinned in its
-dashboard settings, that overrides `vercel.json` and the build will fail. Set it
-to **Nuxt.js** (or "Other") before the first deploy from this branch.
-
-## History
-
-Version 1 of this portfolio was a Next.js application. It was replaced wholesale
-rather than migrated; its source remains in git history and on the `main` branch.
+© Suhail Subair. All rights reserved. The code is public for reference; the
+content, résumé and images may not be reused without permission.
