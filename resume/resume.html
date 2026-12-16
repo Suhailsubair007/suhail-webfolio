@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<!-- Source for public/resume.pdf. Single column, real text, standard
+     headings: built to parse cleanly in applicant tracking systems.
+     Rebuild with:
+     "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless --no-pdf-header-footer \
+       --print-to-pdf=public/resume.pdf resume/resume.html -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Suhail Subair - Full Stack Developer - Resume</title>
+<style>
+  @page { size: A4; margin: 12mm 15mm 11mm; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root { --ink: #111; --accent: #1d3557; --muted: #4a4a4a; --rule: #1d3557; }
+  body {
+    font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+    font-size: 9.7pt;
+    line-height: 1.35;
+    color: var(--ink);
+    -webkit-print-color-adjust: exact;
+  }
+  a { color: inherit; text-decoration: none; }
+  b, strong { font-weight: 600; }
+
+  /* Header */
+  header { text-align: center; }
+  h1 { font-size: 22pt; font-weight: 700; letter-spacing: 0.4pt; color: var(--accent); line-height: 1.1; }
+  .headline { font-size: 10.5pt; font-weight: 500; margin-top: 2pt; letter-spacing: 0.2pt; }
+  .contact { font-size: 9pt; color: var(--muted); margin-top: 4pt; }
+  .contact .sep { margin: 0 5pt; color: #999; }
+
+  /* Sections */
+  section { margin-top: 9pt; }
+  h2 {
+    font-size: 10pt; font-weight: 700; letter-spacing: 1.2pt; text-transform: uppercase;
+    color: var(--accent); border-bottom: 0.9pt solid var(--rule);
+    padding-bottom: 1.5pt; margin-bottom: 5pt;
+  }
+  .summary { text-align: justify; }
+
+  /* Two-sided rows: left item, right-aligned place or date */
+  .line { display: flex; justify-content: space-between; align-items: baseline; gap: 12pt; }
+  .line > :last-child { white-space: nowrap; flex-shrink: 0; }
+  .org { font-weight: 700; font-size: 10.2pt; }
+  .place { font-size: 9pt; color: var(--muted); }
+  .title { font-style: italic; }
+  .date { font-size: 9pt; color: var(--muted); font-style: normal; }
+
+  .entry + .entry { margin-top: 7pt; }
+
+  /* Bullets: hanging indent, text aligned under text */
+  ul { list-style: none; margin-top: 2.5pt; }
+  li { position: relative; padding-left: 11pt; margin-top: 1.8pt; }
+  li::before { content: "•"; position: absolute; left: 2pt; top: 0; color: var(--accent); }
+
+  /* Skills: label, then items, with wrapped lines indented under the items */
+  .skills p { padding-left: 104pt; text-indent: -104pt; margin-top: 1.6pt; }
+  .skills p:first-child { margin-top: 0; }
+  .skills b { display: inline-block; width: 104pt; text-indent: 0; }
+
+  .certs li { margin-top: 1.2pt; }
+  .certs .sep { margin: 0 7pt; color: #999; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>SUHAIL SUBAIR</h1>
+  <div class="headline">Full Stack Developer | React Native · Next.js · TypeScript · Node.js · AWS</div>
+  <div class="contact">
+    Kochi, Kerala, India<span class="sep">|</span>+91 77364 17357<span class="sep">|</span><a href="mailto:suhailsubair04@gmail.com">suhailsubair04@gmail.com</a><br>
+    <a href="https://www.suhailsubair.online">suhailsubair.online</a><span class="sep">|</span><a href="https://www.linkedin.com/in/suhail-subair/">linkedin.com/in/suhail-subair</a><span class="sep">|</span><a href="https://github.com/Suhailsubair007">github.com/Suhailsubair007</a>
+  </div>
+</header>
+
+<section>
+  <h2>Professional Summary</h2>
+  <p class="summary">
+    Full Stack Developer with production experience across mobile, web, backend and cloud. Shipped a React Native Android
+    app to Google Play solo, migrated a live Node.js backend to TypeScript and GraphQL with zero data loss, and run services
+    on AWS. Owns features from data model to release and mentors junior developers.
+  </p>
+</section>
+
+<section>
+  <h2>Technical Skills</h2>
+  <div class="skills">
+    <p><b>Languages</b>TypeScript, JavaScript, Kotlin (learning)</p>
+    <p><b>Frontend &amp; Mobile</b>React, Next.js, React Native, Expo, Redux Toolkit, React Query, Tailwind CSS, NativeWind</p>
+    <p><b>Backend</b>Node.js, Bun.js, GraphQL (Apollo), Express, REST APIs, WebSockets, JWT, OAuth</p>
+    <p><b>Databases</b>MongoDB, PostgreSQL, Supabase, Redis</p>
+    <p><b>Cloud &amp; DevOps</b>AWS (EC2, S3, SES, CloudWatch), DigitalOcean, Docker, Nginx, Cloudflare, CI/CD (GitHub)</p>
+    <p><b>Integrations</b>Firebase Auth, FCM, Razorpay, Cashfree, WhatsApp Business API, Postmark</p>
+    <p><b>Tools</b>Git, Jest, Postman, Jira, Figma, Claude Code, Cursor</p>
+  </div>
+</section>
+
+<section>
+  <h2>Professional Experience</h2>
+
+  <div class="entry">
+    <div class="line"><span class="org">Deelo Business Services Pvt. Ltd.</span><span class="place">Kottayam, Kerala</span></div>
+    <div class="line"><span class="title">Full Stack Developer, Product &amp; Engineering</span><span class="date">Oct 2025 – Present</span></div>
+    <ul>
+      <li>Built the customer Android app solo in <b>3 months</b> with React Native and Expo and launched it on <b>Google Play</b>; own EAS builds, test tracks and production releases.</li>
+      <li>Migrated the legacy Node.js backend to service-based TypeScript, Apollo GraphQL and MongoDB with <b>zero data loss</b>; grew the Jest suite to <b>1,000+ tests</b>.</li>
+      <li>Designed location-aware dispatch using microzones, Redis geo queries and ring-based assignment for on-demand services and parcel delivery.</li>
+      <li>Rebuilt the pricing and payments engine: configurable commission, taxes and payouts; Razorpay, Cashfree and cash on delivery; wallet and ledger.</li>
+      <li>Delivered parcel logistics, a local shops marketplace, laundry pickup, the Next.js website, and merchant CRM and admin portals on one backend.</li>
+      <li>Deploy and maintain AWS infrastructure (EC2, Nginx, Docker, CI/CD, S3 signed uploads, SES, CloudWatch) and FCM, WhatsApp and SMS OTP messaging.</li>
+      <li>Mentor <b>2 junior developers</b>, review code, and plan sprints and architecture with the CTO.</li>
+    </ul>
+  </div>
+
+  <div class="entry">
+    <div class="line"><span class="org">Ecloto Designs Pvt. Ltd. (Orgface)</span><span class="place">Kochi, Kerala</span></div>
+    <div class="line"><span class="title">Full Stack Developer</span><span class="date">Apr 2025 – Dec 2025</span></div>
+    <ul>
+      <li>Built the backend of Orgface, a professional networking app, from scratch: <b>10+ modules</b> in Bun.js, TypeScript and MongoDB with roles and permissions.</li>
+      <li>Implemented direct and group chat over WebSockets, with FCM push notifications on web, Android and iOS.</li>
+      <li>Integrated APIs and redesigned core screens in the shared React Native codebase; became the team’s primary developer within 9 months.</li>
+      <li>Managed production on DigitalOcean (Nginx, Caddy, PM2), Cloudflare DNS and R2 storage, and Postmark email.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Education</h2>
+  <div class="line"><span class="org">School of Engineering, Cochin University of Science and Technology (CUSAT)</span><span class="place">Kochi, Kerala</span></div>
+  <div class="line"><span class="title">B.Tech in Information Technology · First Class with Distinction</span><span class="date">2020 – 2024</span></div>
+</section>
+
+<section>
+  <h2>Certifications</h2>
+  <ul class="certs">
+    <li>Claude Code in Action — Anthropic (2026)<span class="sep">|</span>Claude Code 101 — Anthropic (2026)</li>
+    <li>Introduction to Front-End Development — Meta (2024)<span class="sep">|</span>Introduction to Machine Learning — Kaggle (2023)</li>
+  </ul>
+</section>
+
+</body>
+</html>
