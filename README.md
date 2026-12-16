@@ -20,7 +20,7 @@
 </div>
 
 <p align="center">
-  <img src="public/og.jpg" alt="Preview of the portfolio home page" width="720" />
+  <img src="public/og-2.jpg" alt="Preview of the portfolio home page" width="720" />
 </p>
 
 ## Contents
