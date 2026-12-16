@@ -48,6 +48,15 @@ export default defineNuxtConfig({
           tagPosition: 'head',
           innerHTML: `(function(){var d=document.documentElement;if(!('IntersectionObserver' in window))return;d.classList.add('rv');function go(){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('is-revealed');io.unobserve(e.target)}})},{threshold:0.12,rootMargin:'0px 0px -10% 0px'});document.querySelectorAll('[data-reveal]').forEach(function(el){io.observe(el)})}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})()`,
         },
+        // Vercel Web Analytics. The plain script rather than
+        // @vercel/analytics, whose Vue integration only accepts vue-router 4.
+        // It counts client-side navigations as page views on its own. The
+        // path is served by Vercel, so locally it 404s and does nothing.
+        {
+          key: 'vercel-analytics-queue',
+          innerHTML: 'window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)}',
+        },
+        { key: 'vercel-analytics', src: '/_vercel/insights/script.js', defer: true },
       ],
       link: [
         { rel: 'icon', href: '/favicon.ico', sizes: '48x48' },
